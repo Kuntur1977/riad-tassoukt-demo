@@ -1,0 +1,2088 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="pageTitle">Riad Tassoukt Medina · Taroudant — Creative Calm &amp; Direct Hospitality</title>
+  <meta name="description" content="Riad Tassoukt Medina in Taroudant (Tasoukt Ighezifen 12). A calm, creative guesthouse hosted by Lata Gouveia, Kinga Rose and a local team. Rated 9.4/10, breakfast included and -10% direct rate." />
+
+  <!-- Editorial Typography: Cormorant Garamond + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            duskBase: '#181512',
+            duskSand: '#211D19',
+            duskElevated: '#2A2520',
+            parchment: '#EFE8DC',
+            parchmentMuted: '#B8AFA2',
+            terracotta: '#C8633E',
+            eucalyptus: '#7A9480',
+            brass: '#C9A25E'
+          },
+          fontFamily: {
+            editorial: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Permanent Dusk Light aesthetic & subtle plaster grain */
+    body {
+      background-color: #181512;
+      color: #EFE8DC;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.035;
+      background-image: radial-gradient(#EFE8DC 0.65px, transparent 0.65px);
+      background-size: 16px 16px;
+    }
+
+    img.dusk-photo {
+      filter: sepia(0.06) contrast(1.03) brightness(0.95);
+      transition: transform 0.7s ease, filter 0.5s ease, opacity 0.35s ease;
+    }
+
+    /* Smooth section reveal */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-editorial {
+      animation: fadeEditorial 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fadeEditorial {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Top scroll progress bar */
+    #scrollProgressBar {
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+
+    /* Custom subtle scrollbar for thumbnail filmstrip */
+    .filmstrip-scroll::-webkit-scrollbar {
+      height: 5px;
+    }
+    .filmstrip-scroll::-webkit-scrollbar-track {
+      background: rgba(239, 232, 220, 0.08);
+      border-radius: 9999px;
+    }
+    .filmstrip-scroll::-webkit-scrollbar-thumb {
+      background: rgba(201, 162, 94, 0.45);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-terracotta selection:text-parchment">
+
+  <!-- Top scroll progress indicator -->
+  <div id="scrollProgressBar" class="fixed top-0 left-0 right-0 h-[2px] bg-brass z-50 pointer-events-none"></div>
+
+  <!-- =====================================================================
+       1. STICKY EDITORIAL NAVBAR (EUR / MAD / USD, EN / ES, AMBIENT AUDIO & BOOKING)
+  ====================================================================== -->
+  <header id="siteHeader" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 text-parchment">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-10 lg:px-14 h-20 flex items-center justify-between gap-2 sm:gap-3">
+      <!-- Typographic brand mark -->
+      <a href="#top" class="flex flex-col leading-none group shrink-0">
+        <span class="font-editorial text-lg sm:text-2xl tracking-wide font-normal text-parchment">
+          Riad Tassoukt Medina
+        </span>
+        <span data-i18n="brandSubtitle" class="text-[9px] sm:text-[10px] uppercase tracking-[0.24em] text-parchmentMuted mt-1">
+          Taroudant · Creative House
+        </span>
+      </a>
+
+      <!-- Navigation links (desktop) -->
+      <nav aria-label="Primary navigation" class="hidden xl:flex items-center gap-7 text-xs uppercase tracking-[0.2em] font-medium text-parchment/90">
+        <a href="#la-casa" data-i18n="navHouse" class="hover:text-brass transition">The House</a>
+        <a href="#curador" data-i18n="navReviews" class="hover:text-brass transition">Guest Notes</a>
+        <a href="#estancias" data-i18n="navSuites" class="hover:text-brass transition">Suites</a>
+        <a href="#lookbook" data-i18n="navGallery" class="hover:text-brass transition">Gallery</a>
+        <a href="#medina-normas" data-i18n="navMedinaRules" class="hover:text-brass transition">Medina &amp; Rules</a>
+      </nav>
+
+      <!-- Controls: 3-Currency Switcher (EUR / MAD / USD), Language (EN / ES), Ambient Audio & Direct Booking -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <!-- Interactive 3-Currency Switcher: EUR (€) · MAD (د.م.) · USD ($) -->
+        <div class="flex items-center rounded-full border border-parchment/25 bg-duskBase/50 backdrop-blur-sm p-0.5 text-[10px] sm:text-[11px] font-medium" role="group" aria-label="Select currency">
+          <button type="button" data-currency="EUR" onclick="setCurrency('EUR')" class="currency-btn px-2 sm:px-2.5 py-1 rounded-full transition cursor-pointer bg-terracotta text-parchment">EUR €</button>
+          <button type="button" data-currency="MAD" onclick="setCurrency('MAD')" class="currency-btn px-2 sm:px-2.5 py-1 rounded-full transition cursor-pointer text-parchmentMuted hover:text-parchment">MAD د.م.</button>
+          <button type="button" data-currency="USD" onclick="setCurrency('USD')" class="currency-btn px-2 sm:px-2.5 py-1 rounded-full transition cursor-pointer text-parchmentMuted hover:text-parchment">USD $</button>
+        </div>
+
+        <!-- Language switcher (EN default / ES) -->
+        <div class="flex items-center rounded-full border border-parchment/25 bg-duskBase/50 backdrop-blur-sm p-0.5 text-[10px] sm:text-[11px] font-medium" role="group" aria-label="Select language">
+          <button type="button" data-lang="en" onclick="setLanguage('en')" class="lang-btn px-2 sm:px-2.5 py-1 rounded-full transition cursor-pointer bg-eucalyptus text-duskBase font-semibold">EN</button>
+          <button type="button" data-lang="es" onclick="setLanguage('es')" class="lang-btn px-2 sm:px-2.5 py-1 rounded-full transition cursor-pointer text-parchmentMuted hover:text-parchment">ES</button>
+        </div>
+
+        <!-- Optional warm ambient audio button (off by default) -->
+        <button
+          type="button"
+          id="ambientAudioBtn"
+          onclick="toggleAmbientAudio()"
+          aria-pressed="false"
+          aria-label="Toggle warm ambient sound"
+          title="Warm acoustic atmosphere (optional)"
+          class="hidden md:inline-flex items-center gap-1.5 rounded-full border border-parchment/25 bg-duskBase/50 backdrop-blur-sm px-3 py-1.5 text-[11px] uppercase tracking-[0.15em] text-parchment hover:border-brass transition cursor-pointer"
+        >
+          <span id="ambientAudioDot" class="w-1.5 h-1.5 rounded-full bg-parchmentMuted"></span>
+          <span id="ambientAudioText">Sound: Off</span>
+        </button>
+
+        <!-- Primary Direct Booking CTA -->
+        <button
+          type="button"
+          data-i18n="bookDirect"
+          onclick="openConciergeDrawer()"
+          class="bg-terracotta hover:bg-brass hover:text-duskBase text-parchment text-[10px] sm:text-[11px] uppercase tracking-[0.16em] font-medium px-3.5 sm:px-5 py-2.5 rounded-full transition-colors duration-300 cursor-pointer shrink-0 shadow-md"
+        >
+          Book Direct
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. FULL-BLEED HERO WITH REAL PHOTOGRAPH & DIRECT BENEFIT
+  ====================================================================== -->
+  <section id="top" class="relative min-h-[92vh] sm:min-h-screen w-full flex items-end overflow-hidden bg-duskBase">
+    <!-- TODO: Reemplazar con foto oficial del Riad -->
+    <img
+      src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/934329392.jpg?k=527d8e617ac4685634fceabd76780799b608394ba0039318ff9c67aa934e08a6&o="
+      referrerpolicy="no-referrer"
+      onerror="this.onerror=null;this.src='https://placehold.co/1600x1000/211D19/EFE8DC?text=Riad+Tassoukt+Medina';"
+      alt="Serene courtyard and restored architecture at Riad Tassoukt Medina, Taroudant"
+      class="absolute inset-0 w-full h-full object-cover object-center dusk-photo scale-[1.01]"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-duskBase via-duskBase/50 to-duskBase/35"></div>
+
+    <div class="relative z-10 w-full max-w-[1400px] mx-auto px-5 sm:px-10 lg:px-14 pb-14 sm:pb-20 pt-32">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-8 space-y-5">
+          <div class="inline-flex flex-wrap items-center gap-2.5 bg-duskSand/75 backdrop-blur-md border border-parchment/20 text-parchment px-4 py-1.5 rounded-full text-[11px] uppercase tracking-[0.2em]">
+            <span class="text-brass font-semibold">★ 9.4/10</span>
+            <span class="text-parchment/40">·</span>
+            <span data-i18n="heroBadgeDiscount">Direct Rate -10% (DIRECTO10)</span>
+            <span class="text-parchment/40">·</span>
+            <span data-i18n="heroBadgeBreakfast">Breakfast Included</span>
+          </div>
+
+          <h1 id="heroHeadline" data-i18n="heroHeadline" class="font-editorial text-4xl sm:text-6xl lg:text-7xl font-normal text-parchment leading-[1.04] tracking-tight">
+            A quiet, creative house in the heart of Taroudant.
+          </h1>
+
+          <p id="heroSubcopy" data-i18n="heroSubcopy" class="text-sm sm:text-base lg:text-lg text-parchment/90 max-w-2xl font-light leading-relaxed">
+            Hosted by <strong class="font-medium text-parchment">Lata Gouveia</strong>, <strong class="font-medium text-parchment">Kinga Rose</strong> and an attentive local team. A lime-washed sanctuary of patios and unhurried dusk light for travelers, artists and anyone seeking calm.
+          </p>
+
+          <div class="pt-2 flex flex-wrap items-center gap-3.5">
+            <button
+              type="button"
+              data-i18n="heroCtaPrimary"
+              onclick="openConciergeDrawer()"
+              class="bg-terracotta hover:bg-brass hover:text-duskBase text-parchment text-xs uppercase tracking-[0.2em] font-medium px-7 py-3.5 rounded-full transition-colors duration-300 cursor-pointer shadow-lg"
+            >
+              Check Direct Availability
+            </button>
+            <a
+              href="#estancias"
+              data-i18n="heroCtaSecondary"
+              class="bg-duskSand/65 hover:bg-duskElevated backdrop-blur-md text-parchment border border-parchment/25 text-xs uppercase tracking-[0.2em] font-medium px-6 py-3.5 rounded-full transition-colors duration-300"
+            >
+              Explore the 4 Suites
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 lg:text-right text-parchmentMuted space-y-2 border-t lg:border-t-0 lg:border-l border-parchment/20 pt-4 lg:pt-0 lg:pl-8">
+          <p class="text-[11px] uppercase tracking-[0.24em] text-brass font-medium">Tasoukt Ighezifen 12</p>
+          <p data-i18n="heroCityCountry" class="font-editorial italic text-2xl text-parchment">83000 Taroudant, Morocco</p>
+          <p data-i18n="heroLocationNote" class="text-xs font-light leading-relaxed">
+            ~5 min walk to Arab &amp; Berber souks and Kasbah · ~63 km from Agadir–Al Massira Airport.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. THE HOUSE — CREATIVE & CALM SPIRIT OF LATA GOUVEIA & KINGA ROSE
+  ====================================================================== -->
+  <section id="la-casa" class="py-24 sm:py-32 px-5 sm:px-10 lg:px-14 max-w-[1400px] mx-auto reveal-on-scroll">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <!-- Asymmetric photo composition with 2 real photos -->
+      <div class="lg:col-span-6 space-y-5">
+        <div class="overflow-hidden rounded-sm bg-duskSand border border-parchment/10 shadow-xl">
+          <!-- TODO: Reemplazar con foto oficial del Riad -->
+          <img
+            src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/934329136.jpg?k=d67f41b59c96ab66d344d1d11e797d4adfd7763753a6004b1510d487cc995179&o="
+            referrerpolicy="no-referrer"
+            onerror="this.onerror=null;this.src='https://placehold.co/900x700/211D19/EFE8DC?text=Courtyard+and+Architecture';"
+            alt="Restored inner courtyard and traditional arches at Riad Tassoukt Medina"
+            class="w-full h-[360px] sm:h-[450px] object-cover dusk-photo hover:scale-[1.02]"
+          />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+          <div class="sm:col-span-6 overflow-hidden rounded-sm bg-duskSand border border-parchment/10">
+            <!-- TODO: Reemplazar con foto oficial del Riad -->
+            <img
+              src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/934328991.jpg?k=d0a2b7212196695331a9159283f26d43c6607792fb65a8e4337d0eba824fedfb&o="
+              referrerpolicy="no-referrer"
+              onerror="this.onerror=null;this.src='https://placehold.co/700x500/211D19/EFE8DC?text=Lime+Corners';"
+              alt="Quiet lime-washed corner and artisanal texture at Riad Tassoukt Medina"
+              class="w-full h-48 object-cover dusk-photo"
+            />
+          </div>
+          <div class="sm:col-span-6 bg-duskSand p-5 rounded-sm border border-parchment/12">
+            <span data-i18n="houseQuoteEyebrow" class="block text-[10px] uppercase tracking-[0.24em] text-brass font-semibold mb-1.5">
+              Residency Spirit
+            </span>
+            <p data-i18n="houseQuoteBody" class="font-editorial italic text-xl text-parchment leading-snug">
+              “A warm, living house where creative sensitivity is felt in quiet details—never loud or theatrical.”
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Editorial copy -->
+      <div class="lg:col-span-6 space-y-6">
+        <span data-i18n="houseEyebrow" class="block text-[11px] uppercase tracking-[0.28em] text-terracotta font-medium">
+          The House · Lata Gouveia &amp; Kinga Rose
+        </span>
+        <h2 data-i18n="houseTitle" class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-normal text-parchment leading-[1.08]">
+          Creative calm and personal hospitality.
+        </h2>
+        <p data-i18n="houseP1" class="text-sm sm:text-base text-parchmentMuted font-light leading-relaxed">
+          Riad Tassoukt Medina is a restored historic riad set on a quiet lane inside Taroudant’s walled medina. It offers an inner courtyard, a garden and multiple terraces made for reading, unhurried conversation or simply letting the afternoon settle.
+        </p>
+        <p data-i18n="houseP2" class="text-sm sm:text-base text-parchmentMuted font-light leading-relaxed">
+          Led by musician Lata Gouveia (known for Taroudant residencies and Moroccan desert-blues connections) and artist and pianist Kinga Rose alongside a caring local team, the house pairs genuine warmth with peaceful stillness—free from bustle or cliché.
+        </p>
+
+        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-parchment/12">
+          <div>
+            <span class="font-editorial text-3xl sm:text-4xl text-eucalyptus block">4</span>
+            <span data-i18n="statSuites" class="text-[11px] uppercase tracking-[0.18em] text-parchmentMuted">Intimate suites</span>
+          </div>
+          <div>
+            <span class="font-editorial text-3xl sm:text-4xl text-terracotta block">9.4</span>
+            <span data-i18n="statRating" class="text-[11px] uppercase tracking-[0.18em] text-parchmentMuted">12 guest reviews</span>
+          </div>
+          <div>
+            <span class="font-editorial text-3xl sm:text-4xl text-brass block">7</span>
+            <span data-i18n="statLanguages" class="text-[11px] uppercase tracking-[0.18em] text-parchmentMuted">Team languages</span>
+          </div>
+        </div>
+
+        <div class="pt-2">
+          <button
+            type="button"
+            data-i18n="houseDirectLink"
+            onclick="openConciergeDrawer()"
+            class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] font-medium text-eucalyptus hover:text-brass border-b border-eucalyptus hover:border-brass pb-1 transition cursor-pointer"
+          >
+            <span>Book direct with -10% and breakfast included →</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. CURADOR DE ESTANCIA (REAL REVIEWS BY TOPIC + METRICS + 7 LANGUAGES)
+  ====================================================================== -->
+  <section id="curador" class="py-24 sm:py-32 px-5 sm:px-10 lg:px-14 max-w-[1400px] mx-auto border-t border-parchment/10 reveal-on-scroll">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
+      <div>
+        <span data-i18n="curatorEyebrow" class="block text-[11px] uppercase tracking-[0.28em] text-brass font-semibold mb-3">
+          Verified Guest Notes · 9.4/10 (12 Reviews)
+        </span>
+        <h2 data-i18n="curatorTitle" class="font-editorial text-4xl sm:text-6xl font-normal text-parchment leading-none">
+          Guest Stay Curator
+        </h2>
+      </div>
+      <p data-i18n="curatorSubtitle" class="text-sm text-parchmentMuted max-w-md font-light leading-relaxed">
+        Filter real impressions from guests who stayed at Riad Tassoukt Medina by what matters most to your trip in Taroudant.
+      </p>
+    </div>
+
+    <!-- Real rating metrics (9.4/10) -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mb-12">
+      <div class="bg-duskSand p-5 rounded-sm border border-parchment/10">
+        <span class="font-editorial text-3xl text-parchment block">9.4</span>
+        <span data-i18n="metricOverall" class="text-[11px] uppercase tracking-[0.18em] text-terracotta font-medium">Overall (12)</span>
+      </div>
+      <div class="bg-duskSand p-5 rounded-sm border border-parchment/10">
+        <span class="font-editorial text-3xl text-eucalyptus block">10</span>
+        <span data-i18n="metricLocation" class="text-[11px] uppercase tracking-[0.18em] text-parchmentMuted">Location</span>
+      </div>
+      <div class="bg-duskSand p-5 rounded-sm border border-parchment/10">
+        <span class="font-editorial text-3xl text-eucalyptus block">10</span>
+        <span data-i18n="metricStaff" class="text-[11px] uppercase tracking-[0.18em] text-parchmentMuted">Staff</span>
+      </div>
+      <div class="bg-duskSand p-5 rounded-sm border border-parchment/10">
+        <span class="font-editorial text-3xl text-eucalyptus block">10</span>
+        <span data-i18n="metricComfort" class="text-[11px] uppercase tracking-[0.18em] text-parchmentMuted">Comfort</span>
+      </div>
+      <div class="bg-duskSand p-5 rounded-sm border border-parchment/10">
+        <span class="font-editorial text-3xl text-parchment block">9.8</span>
+        <span data-i18n="metricCleanliness" class="text-[11px] uppercase tracking-[0.18em] text-parchmentMuted">Clean &amp; Fac.</span>
+      </div>
+      <div class="bg-duskSand p-5 rounded-sm border border-parchment/10">
+        <span class="font-editorial text-3xl text-brass block">9.6</span>
+        <span data-i18n="metricValue" class="text-[11px] uppercase tracking-[0.18em] text-parchmentMuted">Value</span>
+      </div>
+    </div>
+
+    <!-- Topic filter tabs -->
+    <div id="curatorFilters" class="flex flex-wrap gap-2.5 mb-8" role="tablist" aria-label="Filter guest reviews by topic">
+      <button type="button" data-topic="all" data-i18n="filterAll" onclick="filterReviews('all')" class="curator-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] bg-eucalyptus text-duskBase font-semibold transition cursor-pointer">
+        All
+      </button>
+      <button type="button" data-topic="calma" data-i18n="filterCalm" onclick="filterReviews('calma')" class="curator-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] bg-duskSand text-parchment border border-parchment/15 hover:border-terracotta transition cursor-pointer">
+        Calm &amp; Courtyard
+      </button>
+      <button type="button" data-topic="desayuno" data-i18n="filterBreakfast" onclick="filterReviews('desayuno')" class="curator-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] bg-duskSand text-parchment border border-parchment/15 hover:border-terracotta transition cursor-pointer">
+        Breakfast
+      </button>
+      <button type="button" data-topic="anfitriones" data-i18n="filterHosts" onclick="filterReviews('anfitriones')" class="curator-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] bg-duskSand text-parchment border border-parchment/15 hover:border-terracotta transition cursor-pointer">
+        Hosts &amp; Music
+      </button>
+      <button type="button" data-topic="medina" data-i18n="filterMedina" onclick="filterReviews('medina')" class="curator-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] bg-duskSand text-parchment border border-parchment/15 hover:border-terracotta transition cursor-pointer">
+        Medina Walk
+      </button>
+    </div>
+
+    <!-- Filterable review cards -->
+    <div id="reviewsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+      <!-- Dynamically rendered by filterReviews() -->
+    </div>
+
+    <!-- 7 languages spoken by the team -->
+    <div class="bg-duskSand p-6 sm:p-8 rounded-sm border border-parchment/12 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div>
+        <span data-i18n="langsEyebrow" class="block text-[10px] uppercase tracking-[0.24em] text-terracotta font-semibold mb-1">
+          Personal &amp; Direct Care
+        </span>
+        <h3 data-i18n="langsTitle" class="font-editorial text-2xl sm:text-3xl text-parchment">
+          7 languages spoken by the team so you feel at home from the first note
+        </h3>
+      </div>
+      <div id="languagesList" class="flex flex-wrap gap-2">
+        <!-- Dynamically rendered in EN or ES -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. FOUR SUITES (INTERACTIVE SHOWCASE WITH REAL DUAL PHOTOGRAPHY)
+  ====================================================================== -->
+  <section id="estancias" class="py-24 sm:py-32 px-5 sm:px-10 lg:px-14 max-w-[1400px] mx-auto border-t border-parchment/10 reveal-on-scroll">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
+      <div>
+        <span data-i18n="suitesEyebrow" class="block text-[11px] uppercase tracking-[0.28em] text-terracotta font-medium mb-3">
+          Rooms &amp; Suites · Breakfast Included
+        </span>
+        <h2 data-i18n="suitesTitle" class="font-editorial text-4xl sm:text-6xl font-normal text-parchment leading-none">
+          Four Suites
+        </h2>
+      </div>
+      <p data-i18n="suitesSubtitle" class="text-sm text-parchmentMuted max-w-md font-light leading-relaxed">
+        Every room includes a private tadelakt-style bathroom with walk-in shower, air conditioning, free Wi-Fi, TV, wardrobe, toiletries and included Moroccan or continental breakfast.
+      </p>
+    </div>
+
+    <!-- Numbered tabs for the 4 rooms -->
+    <div id="roomTabsBar" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8 border-b border-parchment/15 pb-4 mb-12">
+      <!-- Dynamically rendered by renderRoomTabs() -->
+    </div>
+
+    <!-- Dynamic active room showcase -->
+    <div id="roomShowcaseContainer">
+      <!-- Dynamically rendered by selectRoom() -->
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. LOOKBOOK / GALLERY OF 20 REAL PHOTOS WITH SLIDESHOW LIGHTBOX
+  ====================================================================== -->
+  <section id="lookbook" class="py-24 sm:py-32 px-5 sm:px-10 lg:px-14 max-w-[1400px] mx-auto border-t border-parchment/10 reveal-on-scroll">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <div>
+        <span data-i18n="lookbookEyebrow" class="block text-[11px] uppercase tracking-[0.28em] text-eucalyptus font-semibold mb-3">
+          Visual Archive · 20 Real Photographs
+        </span>
+        <h2 data-i18n="lookbookTitle" class="font-editorial text-4xl sm:text-6xl font-normal text-parchment leading-none">
+          Light, Tadelakt &amp; Stillness
+        </h2>
+      </div>
+      <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+        <p data-i18n="lookbookSubtitle" class="text-sm text-parchmentMuted max-w-md font-light leading-relaxed">
+          Browse rooms, artisanal bathrooms, courtyards, terraces and real details of the Riad. Tap any photograph to open the slideshow.
+        </p>
+        <button
+          type="button"
+          data-i18n="openSlideshowBtn"
+          onclick="openLightbox(0, true)"
+          class="shrink-0 self-start sm:self-auto bg-duskSand hover:bg-terracotta text-parchment border border-parchment/20 hover:border-terracotta text-[11px] uppercase tracking-[0.18em] font-medium px-5 py-2.5 rounded-full transition-colors duration-300 cursor-pointer"
+        >
+          ▶ Start Slideshow
+        </button>
+      </div>
+    </div>
+
+    <div id="lookbookGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+      <!-- Dynamically rendered with the 20 real URLs -->
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. MEDINA, ARRIVAL & HOUSE RULES
+  ====================================================================== -->
+  <section id="medina-normas" class="py-24 sm:py-32 px-5 sm:px-10 lg:px-14 max-w-[1220px] mx-auto border-t border-parchment/10 reveal-on-scroll">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <span data-i18n="rulesEyebrow" class="block text-[11px] uppercase tracking-[0.28em] text-terracotta font-medium mb-3">
+        Setting &amp; House Guidelines
+      </span>
+      <h2 data-i18n="rulesTitle" class="font-editorial text-4xl sm:text-5xl font-normal text-parchment">
+        Medina, Arrival &amp; Rules
+      </h2>
+    </div>
+
+    <div class="divide-y divide-parchment/12 border-t border-b border-parchment/12">
+      <div class="py-6 grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <span data-i18n="ruleLocationLabel" class="text-xs uppercase tracking-[0.2em] text-parchmentMuted font-medium">Location &amp; Walk</span>
+        <p data-i18n="ruleLocationBody" class="sm:col-span-2 text-sm text-parchment font-light leading-relaxed">
+          In the heart of Taroudant’s walled medina (<strong class="font-medium text-parchment">Tasoukt Ighezifen 12</strong>), about a <strong class="font-medium text-parchment">5-minute walk</strong> from the Arab and Berber souks and the Kasbah.
+        </p>
+      </div>
+
+      <div class="py-6 grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <span data-i18n="ruleAirportLabel" class="text-xs uppercase tracking-[0.2em] text-parchmentMuted font-medium">Airport &amp; Parking</span>
+        <p data-i18n="ruleAirportBody" class="sm:col-span-2 text-sm text-parchment font-light leading-relaxed">
+          Approximately <strong class="font-medium text-parchment">63 km from Agadir–Al Massira Airport</strong>, with <strong class="font-medium text-parchment">free nearby street parking</strong> outside the inner alleys.
+        </p>
+      </div>
+
+      <div class="py-6 grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <span data-i18n="ruleTimesLabel" class="text-xs uppercase tracking-[0.2em] text-parchmentMuted font-medium">Check-in &amp; Check-out</span>
+        <p data-i18n="ruleTimesBody" class="sm:col-span-2 text-sm text-parchment font-light leading-relaxed">
+          Check-in from <strong class="font-medium text-parchment">16:00 to 18:30</strong> (please notify in advance if arriving outside this window) and check-out from <strong class="font-medium text-parchment">07:00 to 11:00</strong>.
+        </p>
+      </div>
+
+      <div class="py-6 grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <span data-i18n="ruleHouseLabel" class="text-xs uppercase tracking-[0.2em] text-parchmentMuted font-medium">House Rules</span>
+        <p data-i18n="ruleHouseBody" class="sm:col-span-2 text-sm text-parchment font-light leading-relaxed">
+          Guests aged <strong class="font-medium text-parchment">11 and older</strong>, <strong class="font-medium text-parchment">no pets allowed</strong>, and a peaceful atmosphere (<strong class="font-medium text-parchment">no parties or stag/hen events</strong>).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       8. FOOTER + FLOATING WHATSAPP BUTTON
+  ====================================================================== -->
+  <footer class="bg-duskSand border-t border-parchment/12 py-16 px-5 sm:px-10 lg:px-14">
+    <div class="max-w-[1400px] mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+      <div class="space-y-1.5">
+        <span class="font-editorial text-2xl text-parchment block">Riad Tassoukt Medina</span>
+        <p data-i18n="footerAddress" class="text-xs text-parchmentMuted font-light">
+          Tasoukt Ighezifen 12, 83000 Taroudant, Morocco · With Lata Gouveia, Kinga Rose &amp; the house team
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-6 text-xs uppercase tracking-[0.2em] text-parchmentMuted">
+        <a href="#la-casa" data-i18n="navHouse" class="hover:text-brass transition">The House</a>
+        <a href="#estancias" data-i18n="navSuites" class="hover:text-brass transition">Suites</a>
+        <a href="#medina-normas" data-i18n="footerRules" class="hover:text-brass transition">Rules</a>
+        <button type="button" data-i18n="bookDirect" onclick="openConciergeDrawer()" class="hover:text-brass transition uppercase tracking-[0.2em] cursor-pointer">
+          Book Direct
+        </button>
+      </div>
+
+      <p class="text-xs text-parchmentMuted font-light">
+        © <span id="yearNow">2026</span> Riad Tassoukt Medina
+      </p>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp button -->
+  <div class="fixed bottom-6 right-6 z-40">
+    <a
+      id="floatingWhatsAppBtn"
+      href="https://wa.me/212600000000"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Message Riad Tassoukt Medina on WhatsApp"
+      class="bg-eucalyptus hover:bg-terracotta text-duskBase hover:text-parchment px-4 py-3 rounded-full shadow-xl flex items-center gap-2.5 transition-colors duration-300 font-semibold"
+    >
+      <span class="w-2 h-2 rounded-full bg-duskBase"></span>
+      <span data-i18n="whatsappDirect" class="text-[11px] uppercase tracking-[0.16em]">Direct WhatsApp</span>
+    </a>
+  </div>
+
+  <!-- =====================================================================
+       9. SLIDE-OVER CONCIERGE BOOKING DRAWER
+  ====================================================================== -->
+  <div id="conciergeDrawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div id="drawerBackdrop" onclick="closeConciergeDrawer()" class="fixed inset-0 bg-black/70 backdrop-blur-xs transition-opacity"></div>
+
+    <aside id="drawerPanel" class="fixed top-0 right-0 bottom-0 w-full max-w-lg bg-duskSand text-parchment shadow-2xl border-l border-parchment/15 overflow-y-auto translate-x-full transition-transform duration-300">
+      <div class="p-6 sm:p-8 space-y-6">
+        <!-- Drawer header -->
+        <div class="flex items-start justify-between border-b border-parchment/12 pb-5">
+          <div>
+            <span data-i18n="drawerEyebrow" class="block text-[10px] uppercase tracking-[0.24em] text-terracotta font-semibold">
+              Direct Booking · No OTA Commissions
+            </span>
+            <h2 id="drawerTitle" data-i18n="drawerTitle" class="font-editorial text-3xl text-parchment mt-1">
+              Stay Inquiry
+            </h2>
+          </div>
+          <button
+            type="button"
+            onclick="closeConciergeDrawer()"
+            aria-label="Close booking panel"
+            class="w-9 h-9 rounded-full border border-parchment/25 flex items-center justify-center text-sm text-parchment hover:border-terracotta hover:text-terracotta transition cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- Suite selector -->
+        <div>
+          <label for="drawerRoomSelect" data-i18n="drawerSuiteLabel" class="block text-[11px] uppercase tracking-[0.2em] text-parchmentMuted mb-2">Suite</label>
+          <select id="drawerRoomSelect" onchange="updateBookingSummary()" class="w-full bg-duskBase border border-parchment/20 rounded-sm px-4 py-3 text-sm text-parchment focus:outline-none focus:border-terracotta">
+            <!-- Dynamically populated in EN or ES -->
+          </select>
+        </div>
+
+        <!-- Check-in & Check-out dates -->
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label for="drawerCheckin" data-i18n="drawerCheckinLabel" class="block text-[11px] uppercase tracking-[0.2em] text-parchmentMuted mb-2">Check-in</label>
+            <input type="date" id="drawerCheckin" onchange="syncCheckoutMin(); updateBookingSummary();" class="w-full bg-duskBase border border-parchment/20 rounded-sm px-3.5 py-2.5 text-sm text-parchment [color-scheme:dark] focus:outline-none focus:border-terracotta" />
+          </div>
+          <div>
+            <label for="drawerCheckout" data-i18n="drawerCheckoutLabel" class="block text-[11px] uppercase tracking-[0.2em] text-parchmentMuted mb-2">Check-out</label>
+            <input type="date" id="drawerCheckout" onchange="updateBookingSummary()" class="w-full bg-duskBase border border-parchment/20 rounded-sm px-3.5 py-2.5 text-sm text-parchment [color-scheme:dark] focus:outline-none focus:border-terracotta" />
+          </div>
+        </div>
+
+        <!-- Guests & Name -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="drawerGuests" data-i18n="drawerGuestsLabel" class="block text-[11px] uppercase tracking-[0.2em] text-parchmentMuted mb-2">Guests (11+ years)</label>
+            <select id="drawerGuests" onchange="updateBookingSummary()" class="w-full bg-duskBase border border-parchment/20 rounded-sm px-3.5 py-2.5 text-sm text-parchment focus:outline-none focus:border-terracotta">
+              <!-- Dynamically populated in EN or ES -->
+            </select>
+          </div>
+          <div>
+            <label for="drawerName" data-i18n="drawerNameLabel" class="block text-[11px] uppercase tracking-[0.2em] text-parchmentMuted mb-2">Name</label>
+            <input type="text" id="drawerName" oninput="updateBookingSummary()" placeholder="Your name" class="w-full bg-duskBase border border-parchment/20 rounded-sm px-3.5 py-2.5 text-sm text-parchment placeholder:text-parchmentMuted/50 focus:outline-none focus:border-terracotta" />
+          </div>
+        </div>
+
+        <!-- Optional DIRECTO10 (-10%) toggle -->
+        <div class="bg-duskElevated p-4 rounded-sm border border-parchment/15 flex items-center justify-between gap-4">
+          <div>
+            <p data-i18n="drawerPromoTitle" class="text-xs font-medium text-parchment">Direct code <span class="text-terracotta font-semibold">DIRECTO10</span> (-10%)</p>
+            <p data-i18n="drawerPromoSub" class="text-[11px] text-parchmentMuted font-light">Includes daily breakfast and direct personal care.</p>
+          </div>
+          <label class="inline-flex items-center gap-2 cursor-pointer shrink-0">
+            <input type="checkbox" id="directo10Toggle" checked onchange="updateBookingSummary()" class="w-4 h-4 accent-[#C8633E] rounded-sm cursor-pointer" />
+            <span id="directo10Badge" class="text-[11px] uppercase tracking-[0.14em] font-semibold text-eucalyptus">Active</span>
+          </label>
+        </div>
+
+        <!-- Optional arrival note -->
+        <div>
+          <label for="drawerNote" data-i18n="drawerNoteLabel" class="block text-[11px] uppercase tracking-[0.2em] text-parchmentMuted mb-2">Arrival time or question (optional)</label>
+          <textarea id="drawerNote" rows="2" oninput="updateBookingSummary()" placeholder="e.g. Arriving between 16:00 and 18:30, asking about nearby street parking or Agadir transfer." class="w-full bg-duskBase border border-parchment/20 rounded-sm px-3.5 py-2.5 text-sm text-parchment placeholder:text-parchmentMuted/50 focus:outline-none focus:border-terracotta"></textarea>
+        </div>
+
+        <!-- Automatic calculation summary (updates live across EUR, MAD, USD) -->
+        <div id="bookingSummaryBox" class="bg-duskBase p-5 rounded-sm border border-parchment/15 space-y-2.5">
+          <div class="flex justify-between text-xs text-parchmentMuted">
+            <span id="summaryRateLine">Base rate × 2 nights</span>
+            <span id="summaryBaseTotal" class="line-through">170 €</span>
+          </div>
+          <div id="summaryDiscountRow" class="flex justify-between text-xs text-eucalyptus font-medium">
+            <span id="summaryDiscountLabel">DIRECTO10 savings vs. OTA (-10% + breakfast)</span>
+            <span id="summarySavings">-17 €</span>
+          </div>
+          <div class="pt-2.5 border-t border-parchment/12 flex items-baseline justify-between">
+            <span data-i18n="summaryTotalLabel" class="text-xs uppercase tracking-[0.18em] text-parchment font-semibold">Estimated Direct Total</span>
+            <span id="summaryDirectTotal" class="font-editorial text-3xl text-terracotta font-medium">153 €</span>
+          </div>
+        </div>
+
+        <!-- Actions: Simulated confirmation + WhatsApp handoff -->
+        <div class="space-y-3 pt-1">
+          <button
+            type="button"
+            data-i18n="drawerConfirmBtn"
+            onclick="confirmSimulatedReservation()"
+            class="w-full bg-terracotta hover:bg-brass hover:text-duskBase text-parchment text-xs uppercase tracking-[0.2em] font-medium py-3.5 rounded-full transition-colors duration-300 cursor-pointer"
+          >
+            Confirm Direct Request (Preview)
+          </button>
+
+          <a
+            id="drawerWhatsAppLink"
+            href="https://wa.me/212600000000"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-i18n="drawerWhatsAppBtn"
+            class="w-full border border-eucalyptus text-eucalyptus hover:bg-eucalyptus hover:text-duskBase text-xs uppercase tracking-[0.2em] font-medium py-3 rounded-full flex items-center justify-center transition-colors duration-300"
+          >
+            Send Inquiry via WhatsApp →
+          </a>
+        </div>
+
+        <!-- Simulated confirmation notice -->
+        <div id="reservationConfirmationBox" class="hidden bg-eucalyptus/15 border border-eucalyptus/40 p-4 rounded-sm text-xs text-parchment space-y-1.5">
+          <p data-i18n="confirmTitle" class="font-semibold uppercase tracking-[0.16em] text-eucalyptus">Request recorded (preview)</p>
+          <p id="confirmationDetailText" class="text-parchmentMuted font-light leading-relaxed"></p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- =====================================================================
+       10. LIGHTBOX SLIDESHOW MODAL WITH TOP-OF-PHOTO CLOSE BUTTON & FILMSTRIP
+  ====================================================================== -->
+  <div id="lightboxModal" onclick="handleLightboxBackdropClick(event)" class="fixed inset-0 z-50 hidden bg-duskBase/95 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true" aria-label="Enlarged photograph slideshow">
+    <div id="lightboxDialogContainer" class="max-w-5xl w-full flex flex-col gap-3 my-auto">
+
+      <!-- TOP BAR DIRECTLY ABOVE THE PHOTO FRAME: SLIDE COUNTER + AUTOPLAY + CLOSE BUTTON -->
+      <div class="flex items-center justify-between gap-3 px-1">
+        <div class="flex items-center gap-3">
+          <span id="lightboxCounter" class="text-xs uppercase tracking-[0.22em] text-brass font-semibold">1 / 20</span>
+          <button
+            type="button"
+            id="slideshowPlayBtn"
+            onclick="toggleSlideshowAutoplay()"
+            aria-pressed="false"
+            class="inline-flex items-center gap-1.5 rounded-full border border-parchment/25 bg-duskSand/90 hover:border-brass text-parchment px-3.5 py-1.5 text-[11px] uppercase tracking-[0.16em] font-medium transition cursor-pointer"
+          >
+            <span id="slideshowPlayIcon">▶</span>
+            <span id="slideshowPlayText">Play Slideshow</span>
+          </button>
+        </div>
+
+        <!-- PROMINENT CLOSE BUTTON AT TOP-RIGHT ABOVE THE PHOTO -->
+        <button
+          type="button"
+          id="lightboxTopCloseBtn"
+          onclick="closeLightbox()"
+          aria-label="Close gallery"
+          class="inline-flex items-center gap-2 rounded-full bg-terracotta hover:bg-brass hover:text-duskBase text-parchment px-4 py-2 text-xs uppercase tracking-[0.18em] font-semibold shadow-lg transition-colors duration-200 cursor-pointer"
+        >
+          <span data-i18n="closeGalleryLabel">Close</span>
+          <span aria-hidden="true" class="text-sm leading-none">✕</span>
+        </button>
+      </div>
+
+      <!-- PHOTO STAGE WITH SLIDE ARROWS, SWIPE HANDLER & AUTOPLAY PROGRESS BAR -->
+      <div
+        id="lightboxTouchStage"
+        class="relative overflow-hidden rounded-sm bg-duskSand border border-parchment/15 flex items-center justify-center min-h-[45vh] sm:min-h-[60vh] max-h-[66vh] select-none"
+      >
+        <!-- Animated autoplay progress bar across top of frame -->
+        <div class="absolute top-0 left-0 right-0 h-[3px] bg-parchment/10 z-20">
+          <div id="slideshowProgressBar" class="h-full bg-terracotta w-0 transition-none"></div>
+        </div>
+
+        <!-- Previous slide button -->
+        <button
+          type="button"
+          onclick="stepLightbox(-1, true)"
+          aria-label="Previous slide"
+          class="absolute left-3 sm:left-4 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-duskBase/80 hover:bg-terracotta text-parchment border border-parchment/20 flex items-center justify-center text-base sm:text-lg transition cursor-pointer shadow-md"
+        >
+          ←
+        </button>
+
+        <!-- Main Slide Image -->
+        <!-- TODO: Reemplazar con foto oficial del Riad -->
+        <img
+          id="lightboxImage"
+          src=""
+          referrerpolicy="no-referrer"
+          onerror="this.onerror=null;this.src='https://placehold.co/1200x800/211D19/EFE8DC?text=Riad+Tassoukt+Medina';"
+          alt=""
+          class="max-h-[64vh] w-auto max-w-full object-contain dusk-photo"
+        />
+
+        <!-- Next slide button -->
+        <button
+          type="button"
+          onclick="stepLightbox(1, true)"
+          aria-label="Next slide"
+          class="absolute right-3 sm:right-4 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-duskBase/80 hover:bg-terracotta text-parchment border border-parchment/20 flex items-center justify-center text-base sm:text-lg transition cursor-pointer shadow-md"
+        >
+          →
+        </button>
+      </div>
+
+      <!-- CAPTION BAR -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
+        <p id="lightboxCaption" class="text-xs sm:text-sm text-parchment font-light"></p>
+        <span data-i18n="slideshowSwipeHint" class="text-[10px] uppercase tracking-[0.18em] text-parchmentMuted">
+          Swipe or use ← → keys
+        </span>
+      </div>
+
+      <!-- CLICKABLE 20-PHOTO THUMBNAIL FILMSTRIP -->
+      <div id="lightboxFilmstrip" class="filmstrip-scroll flex items-center gap-2 overflow-x-auto pb-1.5 pt-1" role="listbox" aria-label="Select slide">
+        <!-- Dynamically populated with the 20 thumbnails -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       VANILLA JAVASCRIPT: DUSK LIGHT, BILINGUAL EN/ES, 3 CURRENCIES & SLIDESHOW
+  ====================================================================== -->
+  <script>
+    // THE 20 REAL PHOTOGRAPHS OF RIAD TASSOUKT MEDINA (TAROUDANT)
+    const REAL_RIAD_PHOTOS = [
+      {
+        url: 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/934329392.jpg?k=527d8e617ac4685634fceabd76780799b608394ba0039318ff9c67aa934e08a6&o=', // TODO: Reemplazar con foto oficial del Riad
+        en: 'Sunlit inner courtyard and traditional architecture in Taroudant',
+        es: 'Patio interior luminoso y arquitectura tradicional en Taroudant'
+      },
+      {
+        url: 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/934329136.jpg?k=d67f41b59c96ab66d344d1d11e797d4adfd7763753a6004b1510d487cc995179&o=', // TODO: Reemplazar con foto oficial del Riad
+        en: 'Lime-washed arches and medina stillness inside the Riad courtyard',
+        es: 'Arcos encalados y calma de medina en el patio del Riad'
+      },
+      {
+        url: 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/934328991.jpg?k=d0a2b7212196695331a9159283f26d43c6607792fb65a8e4337d0eba824fedfb&o=', // TODO: Reemplazar con foto oficial del Riad
+        en: 'Quiet corner of the house with natural lime and artisanal textures',
+        es: 'Rincón sereno de la casa con cal natural y texturas artesanales'
+      },
+      {
+        url: 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/934328656.jpg?k=b4461344e7dc0415e80795cab2903d59a742649ebae1f297b885824efb92c973&o=', // TODO: Reemplazar con foto oficial del Riad
+        en: 'Bright double room with a warm, restful atmosphere',
+        es: 'Habitación doble luminosa con atmósfera cálida y reposada'
+      },
+      {
+        url: 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/934328377.jpg?k=0cb02b70c85acc3b856e48e961fd06ec17a20163057553146cf8911dd798e1b7&o=', // TODO: Reemplazar con foto oficial del Riad
+        en: 'Double room at Riad Tassoukt Medina with lime-plaster finishes',
+        es: 'Estancia doble en Riad Tassoukt Medina con acabados en cal'
+      },
+      {
+        url: 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/928286673.jpg?k=bc9ac091cbb1d021accf4e1e379194d7eea7bbc5964cc1850c5b1c8a57a154f5&o=', // TODO: Reemplazar con foto oficial del Riad
+        en: 'Private bathroom detail crafted in traditional tadelakt',
+        es: 'Detalle de baño privado con estilo tadelakt artesanal'
+      },
+      {
+        url: 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/924492638.jpg?k=efa6fcd4096b139464d4e9d5c76316177b191c8f933ded8a75fc3c2874e11a92&o=', // TODO: Reemplazar con foto oficial del Riad
+        en: 'Walk-in shower and hand-polished tadelakt surface',
+        es: 'Ducha a ras de suelo y superficie tadelakt pulida a mano'
+      },
+      {
+        url: 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/934320487.jpg?k=bdc181a70caba6580d4e300648763ab856b5ab88646b4dfb27d308440a3fcfb5&o=', // TODO: Reemplazar con foto oficial del Riad
+        en: 'Spacious bedroom with natural airflow and warm textiles',
+        es: 'Dormitorio amplio con ventilación natural y textiles cálidos'
+      },
+      {
+        url: 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/934321690.jpg?k=5fd814097711518877eae3c3c2847b6835b3ae62afe20ed9b3da07e37bb775d3&o=', // TODO: Reemplazar con foto oficial del Riad
+        en: 'Triple room designed for restful nights after exploring the medina',
+        es: 'Habitación triple pensada para descanso tras recorrer la medina'
+      },
+      {
+        url: 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/934324045.jpg?k=88fce56eb59ae0bb5bc8c761da19c77477017dd3b933749ecafa9628266cb15b&o=', // TODO: Reemplazar con foto oficial del Riad
+        en: 'Interior space with soft light and understated Moroccan restraint',
+        es: 'Espacio interior con luz suave y sobriedad marroquí'
+      },
+      {
+        url: 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/934322886.jpg?k=1309794d8804220fa6ad08f857a039755cff8330de1e9a4bf54dceace81671e1&o=', // TODO: Reemplazar con foto oficial del Riad
+        en: 'Guest room with easy access and a quiet atmosphere',
+        es: 'Estancia con acceso cómodo y ambiente silencioso'
+      },
+      {
+        url: 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/923611105.jpg?k=cac645524e0922ca33e074d12114da5aa86456d7577fae1781607fa829797f3f&o=', // TODO: Reemplazar con foto oficial del Riad
+        en: 'Sun-warmed terrace and open air at Riad Tassoukt Medina',
+        es: 'Terraza o espacio exterior soleado en Riad Tassoukt Medina'
+      },
+      {
+        url: 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/924492660.jpg?k=e9bd7ee8d14762facc3ddcc993837f5d5c7df9ebcf5265da7c4ac528835c37fe&o=', // TODO: Reemplazar con foto oficial del Riad
+        en: 'Tadelakt and lime plaster in a private en-suite bath corner',
+        es: 'Tadelakt y cal en un rincón privado del baño en suite'
+      },
+      {
+        url: 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/924482259.jpg?k=50d40bdea6ad8e1b020526bfb84f4a507d32e36a1d330b9b7726484561fb8086&o=', // TODO: Reemplazar con foto oficial del Riad
+        en: 'House perspective and calm within Taroudant’s medina',
+        es: 'Perspectiva de la casa y calma en el interior de Taroudant'
+      },
+      {
+        url: 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/924482673.jpg?k=746efb40a4d2a02a66c9788ed54d6788d525971c3d3eb418d0f96c85701d7072&o=', // TODO: Reemplazar con foto oficial del Riad
+        en: 'Morning breakfast and unhurried hospitality at the Riad',
+        es: 'Desayuno y hospitalidad matutina en el Riad'
+      },
+      {
+        url: 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/924492625.jpg?k=85bfa71f18d1e5fc30146e47d39e3356a2c56d8c530852f2546c0dcadde3719d&o=', // TODO: Reemplazar con foto oficial del Riad
+        en: 'Golden light across the terraces and restored walls of the Riad',
+        es: 'Luz dorada en las terrazas y muros restaurados del Riad'
+      },
+      {
+        url: 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/924492631.jpg?k=298146a80291538393bafef11215ae20d0d34e67fe918bd5a278763456b35bd2&o=', // TODO: Reemplazar con foto oficial del Riad
+        en: 'Architectural detail and balanced proportions inside the house',
+        es: 'Detalle arquitectónico y proporciones serenas de la vivienda'
+      },
+      {
+        url: 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/924492629.jpg?k=c23dfc4619dd696e9d9483b9054e04a3f868b1f8a53f93771636f356bf85c725&o=', // TODO: Reemplazar con foto oficial del Riad
+        en: 'Artisanal finishes and intimate rest inside the medina',
+        es: 'Acabados artesanales y descanso íntimo en la medina'
+      },
+      {
+        url: 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/924492637.jpg?k=dd251c3a46906e05f8d728e946336d5e1aa41b15942a9b76a81754d1a732206d&o=', // TODO: Reemplazar con foto oficial del Riad
+        en: 'Quiet warmth inside Riad Tassoukt Medina',
+        es: 'Tranquilidad y calidez en el interior de Riad Tassoukt Medina'
+      },
+      {
+        url: 'https://cf.bstatic.com/xdata/images/hotel/max1024x768/924492636.jpg?k=598ef836267c0f5ea9987de6d83481dfb328c981fca26fe6db9bf575054c95fe&o=', // TODO: Reemplazar con foto oficial del Riad
+        en: 'Southern Moroccan daylight across the courtyard and garden',
+        es: 'Luz del sur marroquí en el patio y jardín de la casa'
+      }
+    ];
+
+    // REAL GUEST REVIEWS FROM BOOKING.COM (9.4/10 · 12 REVIEWS) WITH TOPIC FILTER TAGS
+    const REAL_REVIEWS = [
+      {
+        author: 'Hannah',
+        origin: { en: 'United Kingdom', es: 'Reino Unido' },
+        topic: 'calma',
+        topicLabel: { en: 'Calm & Courtyard', es: 'Calma y Patio' },
+        quote: {
+          en: '“A lovely inner courtyard, multiple terraces and a restoration done with real taste and calm.”',
+          es: '«Un patio interior precioso, múltiples terrazas y una restauración hecha con mucho gusto y calma.»'
+        }
+      },
+      {
+        author: 'Mauricio',
+        origin: { en: 'Spain', es: 'España' },
+        topic: 'desayuno',
+        topicLabel: { en: 'Breakfast', es: 'Desayuno' },
+        quote: {
+          en: '“Abundant, varied breakfast each morning—ideal to start the day before walking through the medina.”',
+          es: '«Desayuno abundante y variado cada mañana, perfecto para empezar el día antes de caminar por la medina.»'
+        }
+      },
+      {
+        author: 'Andrew',
+        origin: { en: 'United Kingdom', es: 'Reino Unido' },
+        topic: 'anfitriones',
+        topicLabel: { en: 'Hosts & Music', es: 'Anfitriones' },
+        quote: {
+          en: '“Warm, attentive and genuinely human care; you feel the personal touch of the people running the house.”',
+          es: '«Trato cercano, atento y muy humano; se siente el cuidado personal de quienes llevan la casa.»'
+        }
+      },
+      {
+        author: 'Antonio',
+        origin: { en: 'United Kingdom', es: 'Reino Unido' },
+        topic: 'medina',
+        topicLabel: { en: 'Medina Walk', es: 'Medina a Pie' },
+        quote: {
+          en: '“Ideal location inside the medina, just a few minutes on foot from the souks and easy to reach.”',
+          es: '«Ubicación ideal dentro de la medina, a pocos minutos a pie de los zocos y con fácil acceso.»'
+        }
+      },
+      {
+        author: 'Maggi',
+        origin: { en: 'Belgium', es: 'Bélgica' },
+        topic: 'calma',
+        topicLabel: { en: 'Calm & Courtyard', es: 'Calma y Patio' },
+        quote: {
+          en: '“A peaceful, welcoming refuge away from the bustle, with clean and very comfortable rooms.”',
+          es: '«Un refugio silencioso y acogedor lejos del bullicio, con habitaciones limpias y muy cómodas.»'
+        }
+      },
+      {
+        author: 'Karl',
+        origin: { en: 'Germany', es: 'Alemania' },
+        topic: 'desayuno',
+        topicLabel: { en: 'Breakfast', es: 'Desayuno' },
+        quote: {
+          en: '“Great value, spotless cleanliness and a generous breakfast served without rush.”',
+          es: '«Excelente relación calidad-precio, limpieza impecable y un desayuno generoso servido sin prisas.»'
+        }
+      },
+      {
+        author: 'Wolf-eberl',
+        origin: { en: 'Austria', es: 'Austria' },
+        topic: 'anfitriones',
+        topicLabel: { en: 'Hosts & Music', es: 'Anfitriones' },
+        quote: {
+          en: '“Authentic hospitality and warm conversations in a house full of character and quietness.”',
+          es: '«Hospitalidad auténtica y conversaciones cálidas en una casa con mucha personalidad y tranquilidad.»'
+        }
+      }
+    ];
+
+    // FOUR SUITES WITH PRIMARY PHOTO + SECONDARY TADELAKT / DETAIL PHOTO
+    const RIAD_SUITES = [
+      {
+        code: '01',
+        name: { en: 'Patio & Tadelakt Suite', es: 'Suite Patio & Tadelakt' },
+        capacity: { en: 'Up to 2 guests (11+ years) · Large double bed', es: 'Hasta 2 huéspedes (11+ años) · Cama doble grande' },
+        baseEur: 85,
+        summary: {
+          en: 'Calm double suite with natural lime plaster, large double bed and private tadelakt bathroom with walk-in shower. Made for restful evenings after exploring Taroudant.',
+          es: 'Suite doble serena con cal natural, cama doble grande y baño privado en tadelakt con ducha a ras de suelo. Ideal para descansar tras recorrer Taroudant.'
+        },
+        amenities: {
+          en: ['Tadelakt-style bath', 'Walk-in shower', 'Air conditioning', 'Free Wi-Fi', 'TV & wardrobe', 'Toiletries', 'Breakfast included'],
+          es: ['Baño estilo tadelakt', 'Ducha a ras de suelo', 'Aire acondicionado', 'Wi-Fi gratis', 'TV & armario', 'Artículos de tocador', 'Desayuno incluido']
+        },
+        primaryPhoto: REAL_RIAD_PHOTOS[3].url,
+        primaryAlt: { en: REAL_RIAD_PHOTOS[3].en, es: REAL_RIAD_PHOTOS[3].es },
+        secondaryPhoto: REAL_RIAD_PHOTOS[5].url,
+        secondaryAlt: { en: REAL_RIAD_PHOTOS[5].en, es: REAL_RIAD_PHOTOS[5].es },
+        secondaryLabel: { en: 'Tadelakt bathroom detail', es: 'Detalle baño tadelakt' }
+      },
+      {
+        code: '02',
+        name: { en: 'Terrace Alcove', es: 'Alcoba de la Terraza' },
+        capacity: { en: 'Up to 2 guests (11+ years) · Double bed', es: 'Hasta 2 huéspedes (11+ años) · Cama doble' },
+        baseEur: 92,
+        summary: {
+          en: 'Sunlit room opening onto a balcony or terrace with shifting daylight throughout the day, suited to reading and taking in the medina air.',
+          es: 'Estancia luminosa con acceso a balcón o terraza y luz cambiante a lo largo del día, pensada para quienes disfrutan de leer y respirar el aire de la medina.'
+        },
+        amenities: {
+          en: ['Balcony / terrace access', 'Tadelakt bath', 'Walk-in shower', 'Air conditioning', 'Free Wi-Fi', 'TV & wardrobe', 'Breakfast included'],
+          es: ['Acceso balcón / terraza', 'Baño en tadelakt', 'Ducha a ras de suelo', 'Aire acondicionado', 'Wi-Fi gratis', 'TV & armario', 'Desayuno incluido']
+        },
+        primaryPhoto: REAL_RIAD_PHOTOS[4].url,
+        primaryAlt: { en: REAL_RIAD_PHOTOS[4].en, es: REAL_RIAD_PHOTOS[4].es },
+        secondaryPhoto: REAL_RIAD_PHOTOS[6].url,
+        secondaryAlt: { en: REAL_RIAD_PHOTOS[6].en, es: REAL_RIAD_PHOTOS[6].es },
+        secondaryLabel: { en: 'Tadelakt & walk-in shower', es: 'Tadelakt y ducha a ras de suelo' }
+      },
+      {
+        code: '03',
+        name: { en: 'Medina Triple Chamber', es: 'Cámara Triple de la Medina' },
+        capacity: { en: 'Up to 3 guests (11+ years) · 1 single + 1 large double', es: 'Hasta 3 huéspedes (11+ años) · 1 individual + 1 cama doble grande' },
+        baseEur: 112,
+        summary: {
+          en: 'Generous layout with 1 single bed and 1 large double bed, well suited to three travelers or friends seeking space and calm inside the old town.',
+          es: 'Configuración espaciosa con 1 cama individual y 1 cama doble grande, perfecta para tres viajeros o amigos que buscan amplitud y calma en el centro histórico.'
+        },
+        amenities: {
+          en: ['1 single + 1 large double', 'Private tadelakt bath', 'Air conditioning', 'Free Wi-Fi', 'TV & wardrobe', 'Toiletries', 'Breakfast included'],
+          es: ['1 individual + 1 doble grande', 'Baño privado tadelakt', 'Aire acondicionado', 'Wi-Fi gratis', 'TV & armario', 'Artículos de tocador', 'Desayuno incluido']
+        },
+        primaryPhoto: REAL_RIAD_PHOTOS[8].url,
+        primaryAlt: { en: REAL_RIAD_PHOTOS[8].en, es: REAL_RIAD_PHOTOS[8].es },
+        secondaryPhoto: REAL_RIAD_PHOTOS[12].url,
+        secondaryAlt: { en: REAL_RIAD_PHOTOS[12].en, es: REAL_RIAD_PHOTOS[12].es },
+        secondaryLabel: { en: 'Artisanal tadelakt finish', es: 'Acabados en tadelakt' }
+      },
+      {
+        code: '04',
+        name: { en: 'Garden Family Room', es: 'Estancia Familiar del Jardín' },
+        capacity: { en: 'Up to 3 guests (11+ years) · Courtyard & garden outlook', es: 'Hasta 3 huéspedes (11+ años) · Vista al patio y jardín' },
+        baseEur: 118,
+        summary: {
+          en: 'Quiet view toward the inner courtyard and garden, with clean lines, thoughtful ventilation and Moroccan or continental breakfast included each morning.',
+          es: 'Vista apacible hacia el patio interior y el jardín, con líneas limpias, ventilación cuidada y el desayuno marroquí o continental incluido cada mañana.'
+        },
+        amenities: {
+          en: ['Courtyard & garden view', 'Tadelakt-style bath', 'Walk-in shower', 'Air conditioning', 'Free Wi-Fi', 'TV & wardrobe', 'Breakfast included'],
+          es: ['Vista al patio y jardín', 'Baño estilo tadelakt', 'Ducha a ras de suelo', 'Aire acondicionado', 'Wi-Fi gratis', 'TV & armario', 'Desayuno incluido']
+        },
+        primaryPhoto: REAL_RIAD_PHOTOS[7].url,
+        primaryAlt: { en: REAL_RIAD_PHOTOS[7].en, es: REAL_RIAD_PHOTOS[7].es },
+        secondaryPhoto: REAL_RIAD_PHOTOS[16].url,
+        secondaryAlt: { en: REAL_RIAD_PHOTOS[16].en, es: REAL_RIAD_PHOTOS[16].es },
+        secondaryLabel: { en: 'Interior architecture & calm', es: 'Arquitectura y calma interior' }
+      }
+    ];
+
+    const TEAM_LANGUAGES = {
+      en: ['Arabic', 'German', 'English', 'Spanish', 'French', 'Hungarian', 'Portuguese'],
+      es: ['Árabe', 'Alemán', 'Inglés', 'Español', 'Francés', 'Húngaro', 'Portugués']
+    };
+
+    const GUEST_OPTIONS = {
+      en: [
+        { value: '1 guest (11+)', label: '1 guest (11+)' },
+        { value: '2 guests (11+)', label: '2 guests (11+)' },
+        { value: '3 guests (11+)', label: '3 guests (11+)' }
+      ],
+      es: [
+        { value: '1 huésped (11+)', label: '1 huésped (11+)' },
+        { value: '2 huéspedes (11+)', label: '2 huéspedes (11+)' },
+        { value: '3 huéspedes (11+)', label: '3 huéspedes (11+)' }
+      ]
+    };
+
+    // THREE CURRENCIES: EUR (€), MAD (د.م.), USD ($)
+    const CURRENCY_RATES = {
+      EUR: { symbol: '€', rate: 1, prefix: false },
+      MAD: { symbol: ' د.م.', rate: 10.85, prefix: false },
+      USD: { symbol: '$', rate: 1.09, prefix: true }
+    };
+
+    // COMPLETE BILINGUAL TRANSLATIONS (DEFAULT: 'en')
+    const I18N = {
+      en: {
+        pageTitle: 'Riad Tassoukt Medina · Taroudant — Creative Calm & Direct Hospitality',
+        brandSubtitle: 'Taroudant · Creative House',
+        navHouse: 'The House',
+        navReviews: 'Guest Notes',
+        navSuites: 'Suites',
+        navGallery: 'Gallery',
+        navMedinaRules: 'Medina & Rules',
+        bookDirect: 'Book Direct',
+        audioOff: 'Sound: Off',
+        audioOn: 'Sound: On',
+        heroBadgeDiscount: 'Direct Rate -10% (DIRECTO10)',
+        heroBadgeBreakfast: 'Breakfast Included',
+        heroHeadline: 'A quiet, creative house in the heart of Taroudant.',
+        heroSubcopy: 'Hosted by <strong class="font-medium text-parchment">Lata Gouveia</strong>, <strong class="font-medium text-parchment">Kinga Rose</strong> and an attentive local team. A lime-washed sanctuary of patios and unhurried dusk light for travelers, artists and anyone seeking calm.',
+        heroCtaPrimary: 'Check Direct Availability',
+        heroCtaSecondary: 'Explore the 4 Suites',
+        heroCityCountry: '83000 Taroudant, Morocco',
+        heroLocationNote: '~5 min walk to Arab & Berber souks and Kasbah · ~63 km from Agadir–Al Massira Airport.',
+        houseQuoteEyebrow: 'Residency Spirit',
+        houseQuoteBody: '“A warm, living house where creative sensitivity is felt in quiet details—never loud or theatrical.”',
+        houseEyebrow: 'The House · Lata Gouveia & Kinga Rose',
+        houseTitle: 'Creative calm and personal hospitality.',
+        houseP1: 'Riad Tassoukt Medina is a restored historic riad set on a quiet lane inside Taroudant’s walled medina. It offers an inner courtyard, a garden and multiple terraces made for reading, unhurried conversation or simply letting the afternoon settle.',
+        houseP2: 'Led by musician Lata Gouveia (known for Taroudant residencies and Moroccan desert-blues connections) and artist and pianist Kinga Rose alongside a caring local team, the house pairs genuine warmth with peaceful stillness—free from bustle or cliché.',
+        statSuites: 'Intimate suites',
+        statRating: '12 guest reviews',
+        statLanguages: 'Team languages',
+        houseDirectLink: 'Book direct with -10% and breakfast included →',
+        curatorEyebrow: 'Verified Guest Notes · 9.4/10 (12 Reviews)',
+        curatorTitle: 'Guest Stay Curator',
+        curatorSubtitle: 'Filter real impressions from guests who stayed at Riad Tassoukt Medina by what matters most to your trip in Taroudant.',
+        metricOverall: 'Overall (12)',
+        metricLocation: 'Location',
+        metricStaff: 'Staff',
+        metricComfort: 'Comfort',
+        metricCleanliness: 'Clean & Fac.',
+        metricValue: 'Value',
+        filterAll: 'All',
+        filterCalm: 'Calm & Courtyard',
+        filterBreakfast: 'Breakfast',
+        filterHosts: 'Hosts & Music',
+        filterMedina: 'Medina Walk',
+        langsEyebrow: 'Personal & Direct Care',
+        langsTitle: '7 languages spoken by the team so you feel at home from the first note',
+        suitesEyebrow: 'Rooms & Suites · Breakfast Included',
+        suitesTitle: 'Four Suites',
+        suitesSubtitle: 'Every room includes a private tadelakt-style bathroom with walk-in shower, air conditioning, free Wi-Fi, TV, wardrobe, toiletries and included Moroccan or continental breakfast.',
+        perNight: 'per night',
+        directRateTag: 'Direct rate (-10%)',
+        otaComparePrefix: 'OTA ref.',
+        reserveSuiteBtn: 'Book This Suite',
+        lookbookEyebrow: 'Visual Archive · 20 Real Photographs',
+        lookbookTitle: 'Light, Tadelakt & Stillness',
+        lookbookSubtitle: 'Browse rooms, artisanal bathrooms, courtyards, terraces and real details of the Riad. Tap any photograph to open the slideshow.',
+        openSlideshowBtn: '▶ Start Slideshow',
+        closeGalleryLabel: 'Close',
+        slideshowPlay: 'Play Slideshow',
+        slideshowPause: 'Pause',
+        slideshowSwipeHint: 'Swipe or use ← → keys',
+        rulesEyebrow: 'Setting & House Guidelines',
+        rulesTitle: 'Medina, Arrival & Rules',
+        ruleLocationLabel: 'Location & Walk',
+        ruleLocationBody: 'In the heart of Taroudant’s walled medina (<strong class="font-medium text-parchment">Tasoukt Ighezifen 12</strong>), about a <strong class="font-medium text-parchment">5-minute walk</strong> from the Arab and Berber souks and the Kasbah.',
+        ruleAirportLabel: 'Airport & Parking',
+        ruleAirportBody: 'Approximately <strong class="font-medium text-parchment">63 km from Agadir–Al Massira Airport</strong>, with <strong class="font-medium text-parchment">free nearby street parking</strong> outside the inner alleys.',
+        ruleTimesLabel: 'Check-in & Check-out',
+        ruleTimesBody: 'Check-in from <strong class="font-medium text-parchment">16:00 to 18:30</strong> (please notify in advance if arriving outside this window) and check-out from <strong class="font-medium text-parchment">07:00 to 11:00</strong>.',
+        ruleHouseLabel: 'House Rules',
+        ruleHouseBody: 'Guests aged <strong class="font-medium text-parchment">11 and older</strong>, <strong class="font-medium text-parchment">no pets allowed</strong>, and a peaceful atmosphere (<strong class="font-medium text-parchment">no parties or stag/hen events</strong>).',
+        footerAddress: 'Tasoukt Ighezifen 12, 83000 Taroudant, Morocco · With Lata Gouveia, Kinga Rose & the house team',
+        footerRules: 'Rules',
+        whatsappDirect: 'Direct WhatsApp',
+        drawerEyebrow: 'Direct Booking · No OTA Commissions',
+        drawerTitle: 'Stay Inquiry',
+        drawerSuiteLabel: 'Suite',
+        drawerCheckinLabel: 'Check-in',
+        drawerCheckoutLabel: 'Check-out',
+        drawerGuestsLabel: 'Guests (11+ years)',
+        drawerNameLabel: 'Name',
+        drawerNamePlaceholder: 'Your name',
+        drawerPromoTitle: 'Direct code <span class="text-terracotta font-semibold">DIRECTO10</span> (-10%)',
+        drawerPromoSub: 'Includes daily breakfast and direct personal care.',
+        promoActive: 'Active',
+        promoOff: 'No code',
+        drawerNoteLabel: 'Arrival time or question (optional)',
+        drawerNotePlaceholder: 'e.g. Arriving between 16:00 and 18:30, asking about nearby street parking or Agadir transfer.',
+        summaryDiscountLabel: 'DIRECTO10 savings vs. OTA (-10% + breakfast)',
+        summaryTotalLabel: 'Estimated Direct Total',
+        drawerConfirmBtn: 'Confirm Direct Request (Preview)',
+        drawerWhatsAppBtn: 'Send Inquiry via WhatsApp →',
+        confirmTitle: 'Request recorded (preview)',
+        nightSingular: 'night',
+        nightPlural: 'nights',
+        notSpecified: 'To be confirmed',
+        defaultGuest: 'Guest'
+      },
+      es: {
+        pageTitle: 'Riad Tassoukt Medina · Taroudant — Calma Creativa y Hospitalidad Directa',
+        brandSubtitle: 'Taroudant · Casa de Autor',
+        navHouse: 'La Casa',
+        navReviews: 'Reseñas',
+        navSuites: 'Suites',
+        navGallery: 'Galería',
+        navMedinaRules: 'Medina y Normas',
+        bookDirect: 'Reservar Directo',
+        audioOff: 'Sonido: Off',
+        audioOn: 'Sonido: On',
+        heroBadgeDiscount: 'Tarifa Directa -10% (DIRECTO10)',
+        heroBadgeBreakfast: 'Desayuno Incluido',
+        heroHeadline: 'Una casa serena y creativa en el corazón de Taroudant.',
+        heroSubcopy: 'Impulsado por <strong class="font-medium text-parchment">Lata Gouveia</strong>, <strong class="font-medium text-parchment">Kinga Rose</strong> y un equipo local atento. Un refugio de cal, patios y luz de atardecer donde quienes crean, viajan o buscan silencio descansan sin prisas.',
+        heroCtaPrimary: 'Consultar Disponibilidad Directa',
+        heroCtaSecondary: 'Explorar las 4 Suites',
+        heroCityCountry: '83000 Taroudant, Marruecos',
+        heroLocationNote: 'A ~5 min a pie de los zocos árabe y bereber y de la Kasbah · A ~63 km de Agadir–Al Massira.',
+        houseQuoteEyebrow: 'Espíritu de Residencia',
+        houseQuoteBody: '«Una casa viva, cálida y serena donde la sensibilidad artística se siente en los detalles sin estridencias.»',
+        houseEyebrow: 'La Casa · Lata Gouveia & Kinga Rose',
+        houseTitle: 'Creatividad en calma, hospitalidad con alma propia.',
+        houseP1: 'Riad Tassoukt Medina es un riad histórico cuidadosamente restaurado en una calle apacible dentro de la medina amurallada de Taroudant. Cuenta con patio interior, jardín y múltiples terrazas pensadas para leer, conversar o simplemente dejar pasar las horas.',
+        houseP2: 'Impulsado por el músico Lata Gouveia (talleres en Taroudant y conexión con el desert blues marroquí) y la artista y pianista Kinga Rose, junto a un equipo local cercano, el lugar reúne calidez humana y una serenidad cuidada—sin ruido ni clichés impostados.',
+        statSuites: 'Suites íntimas',
+        statRating: '12 reseñas reales',
+        statLanguages: 'Idiomas del equipo',
+        houseDirectLink: 'Reservar directo con -10% y desayuno incluido →',
+        curatorEyebrow: 'Reseñas Verificadas · 9,4/10 (12 Reseñas)',
+        curatorTitle: 'Curador de Estancia',
+        curatorSubtitle: 'Filtra las impresiones reales de quienes ya se alojaron en Riad Tassoukt Medina según lo que más valoras en tu viaje a Taroudant.',
+        metricOverall: 'General (12)',
+        metricLocation: 'Ubicación',
+        metricStaff: 'Personal',
+        metricComfort: 'Confort',
+        metricCleanliness: 'Limpieza / Inst.',
+        metricValue: 'Calidad-precio',
+        filterAll: 'Todo',
+        filterCalm: 'Calma y Patio',
+        filterBreakfast: 'Desayuno',
+        filterHosts: 'Anfitriones y Música',
+        filterMedina: 'Medina a Pie',
+        langsEyebrow: 'Atención Cercana y Directa',
+        langsTitle: '7 idiomas hablados en casa para que te sientas cómodo desde el primer mensaje',
+        suitesEyebrow: 'Habitaciones & Suites · Desayuno Incluido',
+        suitesTitle: 'Cuatro Estancias',
+        suitesSubtitle: 'Cada habitación dispone de baño privado estilo tadelakt con ducha a ras de suelo, aire acondicionado, Wi-Fi gratis, TV, armario, artículos de tocador y desayuno marroquí o continental incluido.',
+        perNight: 'por noche',
+        directRateTag: 'Tarifa directa (-10%)',
+        otaComparePrefix: 'Ref. OTA',
+        reserveSuiteBtn: 'Reservar Esta Estancia',
+        lookbookEyebrow: 'Archivo Visual · 20 Fotografías Reales',
+        lookbookTitle: 'Luz, Tadelakt y Calma',
+        lookbookSubtitle: 'Recorre las estancias, baños artesanales, patios, terrazas y detalles reales del Riad. Haz clic en cualquier fotografía para abrir la presentación.',
+        openSlideshowBtn: '▶ Ver Presentación',
+        closeGalleryLabel: 'Cerrar',
+        slideshowPlay: 'Reproducir',
+        slideshowPause: 'Pausar',
+        slideshowSwipeHint: 'Desliza o usa las teclas ← →',
+        rulesEyebrow: 'Entorno & Convivencia',
+        rulesTitle: 'Medina, Llegada y Normas',
+        ruleLocationLabel: 'Ubicación y Paseo',
+        ruleLocationBody: 'En el corazón de la medina amurallada de Taroudant (<strong class="font-medium text-parchment">Tasoukt Ighezifen 12</strong>), a <strong class="font-medium text-parchment">5 minutos a pie</strong> de los zocos árabe y bereber y de la Kasbah.',
+        ruleAirportLabel: 'Aeropuerto y Acceso',
+        ruleAirportBody: 'A unos <strong class="font-medium text-parchment">63 km del Aeropuerto de Agadir–Al Massira</strong>, con <strong class="font-medium text-parchment">estacionamiento gratuito en calle</strong> cercano a la medina.',
+        ruleTimesLabel: 'Check-in y Check-out',
+        ruleTimesBody: 'Entrada de <strong class="font-medium text-parchment">16:00 a 18:30</strong> (con aviso previo si llegas fuera de ese rango) y salida de <strong class="font-medium text-parchment">07:00 a 11:00</strong>.',
+        ruleHouseLabel: 'Normas de la Casa',
+        ruleHouseBody: 'Huéspedes desde <strong class="font-medium text-parchment">11 años</strong>, <strong class="font-medium text-parchment">sin mascotas</strong> y ambiente sereno (<strong class="font-medium text-parchment">sin fiestas ni despedidas</strong>).',
+        footerAddress: 'Tasoukt Ighezifen 12, 83000 Taroudant, Marruecos · Con Lata Gouveia, Kinga Rose y el equipo de la casa',
+        footerRules: 'Normas',
+        whatsappDirect: 'WhatsApp Directo',
+        drawerEyebrow: 'Reserva Directa · Sin Comisiones OTA',
+        drawerTitle: 'Solicitud de Estancia',
+        drawerSuiteLabel: 'Estancia',
+        drawerCheckinLabel: 'Check-in',
+        drawerCheckoutLabel: 'Check-out',
+        drawerGuestsLabel: 'Huéspedes (11+ años)',
+        drawerNameLabel: 'Nombre',
+        drawerNamePlaceholder: 'Tu nombre',
+        drawerPromoTitle: 'Código directo <span class="text-terracotta font-semibold">DIRECTO10</span> (-10%)',
+        drawerPromoSub: 'Incluye desayuno tradicional diario y atención directa.',
+        promoActive: 'Activo',
+        promoOff: 'Sin código',
+        drawerNoteLabel: 'Hora de llegada o consulta (opcional)',
+        drawerNotePlaceholder: 'Ej. Llegamos entre 16:00 y 18:30, consultamos estacionamiento o traslado desde Agadir.',
+        summaryDiscountLabel: 'Ahorro DIRECTO10 frente a OTA (-10% + desayuno)',
+        summaryTotalLabel: 'Total Estimado Directo',
+        drawerConfirmBtn: 'Confirmar Solicitud Directa (Simulación)',
+        drawerWhatsAppBtn: 'Enviar Detalle por WhatsApp →',
+        confirmTitle: 'Solicitud registrada (vista previa)',
+        nightSingular: 'noche',
+        nightPlural: 'noches',
+        notSpecified: 'Por definir',
+        defaultGuest: 'Viajero'
+      }
+    };
+
+    // LANDING DEFAULT LANGUAGE IS ENGLISH ('en') & DEFAULT CURRENCY IS 'EUR'
+    let currentCurrency = 'EUR';
+    let currentLang = 'en';
+    let currentTopic = 'all';
+    let activeSuiteIndex = 0;
+
+    // SLIDESHOW & LIGHTBOX STATE
+    let lightboxIndex = 0;
+    let isSlideshowPlaying = false;
+    let slideshowTimer = null;
+    let progressRaf = null;
+    let slideStartTimestamp = 0;
+    const SLIDE_DURATION_MS = 4500;
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    // OPTIONAL WARM AMBIENT AUDIO (OFF BY DEFAULT)
+    let audioCtx = null;
+    let ambientMasterGain = null;
+    let ambientOscillators = [];
+    let isAmbientPlaying = false;
+
+    function formatPrice(eurAmount) {
+      const cfg = CURRENCY_RATES[currentCurrency];
+      const converted = Math.round(eurAmount * cfg.rate);
+      return cfg.prefix ? `${cfg.symbol}${converted}` : `${converted}${cfg.symbol}`;
+    }
+
+    function applyStaticTranslations() {
+      const dict = I18N[currentLang] || I18N.en;
+      document.documentElement.lang = currentLang;
+      document.title = dict.pageTitle;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      const nameInput = document.getElementById('drawerName');
+      if (nameInput) nameInput.placeholder = dict.drawerNamePlaceholder;
+
+      const noteInput = document.getElementById('drawerNote');
+      if (noteInput) noteInput.placeholder = dict.drawerNotePlaceholder;
+
+      const audioText = document.getElementById('ambientAudioText');
+      if (audioText) audioText.textContent = isAmbientPlaying ? dict.audioOn : dict.audioOff;
+
+      const slidePlayText = document.getElementById('slideshowPlayText');
+      if (slidePlayText) slidePlayText.textContent = isSlideshowPlaying ? dict.slideshowPause : dict.slideshowPlay;
+
+      // Render 7 languages pills in active language
+      const langsContainer = document.getElementById('languagesList');
+      if (langsContainer) {
+        const list = TEAM_LANGUAGES[currentLang] || TEAM_LANGUAGES.en;
+        langsContainer.innerHTML = list.map((langName) => `
+          <span class="px-3.5 py-1.5 rounded-full bg-duskBase border border-parchment/15 text-xs text-parchment font-medium">${langName}</span>
+        `).join('');
+      }
+
+      // Sync drawer suite & guest dropdowns preserving selected indices
+      const roomSelect = document.getElementById('drawerRoomSelect');
+      const prevRoomVal = roomSelect ? roomSelect.value : '0';
+      if (roomSelect) {
+        roomSelect.innerHTML = RIAD_SUITES.map((s, idx) => `
+          <option value="${idx}">${s.code} · ${s.name[currentLang]} (${formatPrice(Math.round(s.baseEur * 0.9))})</option>
+        `).join('');
+        roomSelect.value = prevRoomVal;
+      }
+
+      const guestsSelect = document.getElementById('drawerGuests');
+      const prevGuestIdx = guestsSelect ? guestsSelect.selectedIndex : 1;
+      if (guestsSelect) {
+        guestsSelect.innerHTML = (GUEST_OPTIONS[currentLang] || GUEST_OPTIONS.en).map((opt) => `
+          <option value="${opt.value}">${opt.label}</option>
+        `).join('');
+        guestsSelect.selectedIndex = prevGuestIdx >= 0 ? prevGuestIdx : 1;
+      }
+
+      // Update floating WhatsApp greeting link in active language
+      const floatingWa = document.getElementById('floatingWhatsAppBtn');
+      if (floatingWa) {
+        const greeting = currentLang === 'es'
+          ? 'Hola Riad Tassoukt Medina, quisiera consultar disponibilidad directa en Taroudant (código DIRECTO10).'
+          : 'Hello Riad Tassoukt Medina, I would like to inquire about direct availability in Taroudant (code DIRECTO10).';
+        floatingWa.href = `https://wa.me/212600000000?text=${encodeURIComponent(greeting)}`;
+      }
+    }
+
+    function setCurrency(code) {
+      if (!CURRENCY_RATES[code]) return;
+      currentCurrency = code;
+
+      document.querySelectorAll('.currency-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-currency') === code;
+        btn.classList.toggle('bg-terracotta', active);
+        btn.classList.toggle('text-parchment', active);
+        btn.classList.toggle('text-parchmentMuted', !active);
+      });
+
+      applyStaticTranslations();
+      selectRoom(activeSuiteIndex, false);
+      updateBookingSummary();
+    }
+
+    function setLanguage(lang) {
+      if (!I18N[lang]) return;
+      currentLang = lang;
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-lang') === lang;
+        btn.classList.toggle('bg-eucalyptus', active);
+        btn.classList.toggle('text-duskBase', active);
+        btn.classList.toggle('font-semibold', active);
+        btn.classList.toggle('text-parchmentMuted', !active);
+      });
+
+      applyStaticTranslations();
+      filterReviews(currentTopic);
+      renderRoomTabs();
+      selectRoom(activeSuiteIndex, false);
+      renderLookbook();
+      renderLightboxFilmstrip();
+      updateBookingSummary();
+
+      const lightbox = document.getElementById('lightboxModal');
+      if (lightbox && !lightbox.classList.contains('hidden')) {
+        updateLightboxView();
+      }
+    }
+
+    // WARM AMBIENT AUDIO (OFF BY DEFAULT)
+    function toggleAmbientAudio() {
+      const btn = document.getElementById('ambientAudioBtn');
+      const textEl = document.getElementById('ambientAudioText');
+      const dotEl = document.getElementById('ambientAudioDot');
+      const dict = I18N[currentLang] || I18N.en;
+
+      try {
+        if (!isAmbientPlaying) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+
+          if (!audioCtx) {
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+
+          stopAudioNodes();
+
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(420, audioCtx.currentTime);
+
+          ambientMasterGain = audioCtx.createGain();
+          ambientMasterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+          ambientMasterGain.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 1.4);
+
+          const freqs = [146.83, 220.0, 293.66];
+          freqs.forEach((f, idx) => {
+            const osc = audioCtx.createOscillator();
+            const voiceGain = audioCtx.createGain();
+            osc.type = idx === 1 ? 'triangle' : 'sine';
+            osc.frequency.setValueAtTime(f, audioCtx.currentTime);
+            voiceGain.gain.setValueAtTime(idx === 0 ? 0.5 : 0.25, audioCtx.currentTime);
+            osc.connect(voiceGain);
+            voiceGain.connect(filter);
+            osc.start();
+            ambientOscillators.push(osc);
+          });
+
+          filter.connect(ambientMasterGain);
+          ambientMasterGain.connect(audioCtx.destination);
+
+          isAmbientPlaying = true;
+          btn.setAttribute('aria-pressed', 'true');
+          if (textEl) textEl.textContent = dict.audioOn;
+          if (dotEl) {
+            dotEl.classList.remove('bg-parchmentMuted');
+            dotEl.classList.add('bg-brass');
+          }
+        } else {
+          if (ambientMasterGain && audioCtx) {
+            ambientMasterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.25);
+          }
+          setTimeout(() => {
+            if (!isAmbientPlaying) stopAudioNodes();
+          }, 450);
+
+          isAmbientPlaying = false;
+          btn.setAttribute('aria-pressed', 'false');
+          if (textEl) textEl.textContent = dict.audioOff;
+          if (dotEl) {
+            dotEl.classList.add('bg-parchmentMuted');
+            dotEl.classList.remove('bg-brass');
+          }
+        }
+      } catch (err) {
+        console.warn('Ambient audio unavailable in this browser context:', err);
+      }
+    }
+
+    function stopAudioNodes() {
+      ambientOscillators.forEach((osc) => {
+        try {
+          osc.stop();
+          osc.disconnect();
+        } catch (_) {}
+      });
+      ambientOscillators = [];
+    }
+
+    // FILTER REVIEWS IN CURADOR DE ESTANCIA
+    function filterReviews(topic) {
+      currentTopic = topic;
+
+      document.querySelectorAll('.curator-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-topic') === topic;
+        btn.classList.toggle('bg-eucalyptus', active);
+        btn.classList.toggle('text-duskBase', active);
+        btn.classList.toggle('font-semibold', active);
+        btn.classList.toggle('bg-duskSand', !active);
+        btn.classList.toggle('text-parchment', !active);
+      });
+
+      const filtered = topic === 'all'
+        ? REAL_REVIEWS
+        : REAL_REVIEWS.filter((r) => r.topic === topic);
+
+      const grid = document.getElementById('reviewsGrid');
+      if (!grid) return;
+
+      grid.innerHTML = filtered.map((item) => `
+        <article class="fade-editorial bg-duskSand p-6 rounded-sm border border-parchment/10 flex flex-col justify-between gap-5">
+          <div>
+            <span class="inline-block text-[10px] uppercase tracking-[0.2em] text-brass font-semibold mb-3">
+              ${item.topicLabel[currentLang]}
+            </span>
+            <p class="font-editorial italic text-xl sm:text-2xl text-parchment leading-snug">
+              ${item.quote[currentLang]}
+            </p>
+          </div>
+          <div class="pt-3 border-t border-parchment/10 flex items-center justify-between text-xs text-parchmentMuted">
+            <span class="font-medium text-parchment">${item.author}</span>
+            <span>${item.origin[currentLang]}</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // RENDER NUMBERED ROOM TABS
+    function renderRoomTabs() {
+      const tabsBar = document.getElementById('roomTabsBar');
+      if (!tabsBar) return;
+
+      tabsBar.innerHTML = RIAD_SUITES.map((suite, idx) => {
+        const selected = idx === activeSuiteIndex;
+        return `
+          <button
+            type="button"
+            onclick="selectRoom(${idx})"
+            class="room-tab text-left pb-3 transition-all cursor-pointer ${selected ? 'text-parchment border-b-2 border-terracotta' : 'text-parchmentMuted hover:text-parchment'}"
+          >
+            <span class="block text-[11px] tracking-[0.24em] uppercase ${selected ? 'text-brass font-semibold' : 'opacity-70'}">${suite.code}</span>
+            <span class="font-editorial text-xl sm:text-2xl">${suite.name[currentLang]}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // RENDER ACTIVE SUITE WITH PRIMARY PHOTO + SECONDARY TADELAKT / DETAIL PHOTO + 3-CURRENCY RATES
+    function selectRoom(index, animate = true) {
+      activeSuiteIndex = index;
+      const suite = RIAD_SUITES[index];
+      const dict = I18N[currentLang] || I18N.en;
+      const directNightlyEur = Math.round(suite.baseEur * 0.9);
+
+      document.querySelectorAll('.room-tab').forEach((tab, idx) => {
+        const selected = idx === index;
+        tab.classList.toggle('text-parchment', selected);
+        tab.classList.toggle('border-b-2', selected);
+        tab.classList.toggle('border-terracotta', selected);
+        tab.classList.toggle('text-parchmentMuted', !selected);
+      });
+
+      const container = document.getElementById('roomShowcaseContainer');
+      if (!container) return;
+
+      const animClass = animate ? 'fade-editorial' : '';
+      container.innerHTML = `
+        <div class="${animClass} grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <!-- Dual real photography column (7 cols) -->
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-12 gap-4">
+            <div class="sm:col-span-8 overflow-hidden rounded-sm bg-duskSand border border-parchment/10">
+              <!-- TODO: Reemplazar con foto oficial del Riad -->
+              <img
+                src="${suite.primaryPhoto}"
+                referrerpolicy="no-referrer"
+                onerror="this.onerror=null;this.src='https://placehold.co/1000x750/211D19/EFE8DC?text=${encodeURIComponent(suite.name[currentLang])}';"
+                alt="${suite.primaryAlt[currentLang]}"
+                class="w-full h-[320px] sm:h-[440px] object-cover dusk-photo hover:scale-[1.02]"
+              />
+            </div>
+            <div class="sm:col-span-4 flex flex-col justify-between gap-3">
+              <div class="overflow-hidden rounded-sm bg-duskSand border border-parchment/10 flex-1">
+                <!-- TODO: Reemplazar con foto oficial del Riad -->
+                <img
+                  src="${suite.secondaryPhoto}"
+                  referrerpolicy="no-referrer"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x750/211D19/EFE8DC?text=Tadelakt';"
+                  alt="${suite.secondaryAlt[currentLang]}"
+                  class="w-full h-52 sm:h-full object-cover dusk-photo hover:scale-[1.02]"
+                />
+              </div>
+              <span class="text-[11px] uppercase tracking-[0.16em] text-parchmentMuted">
+                ${suite.secondaryLabel[currentLang]}
+              </span>
+            </div>
+          </div>
+
+          <!-- Editorial room details & rate column (5 cols) -->
+          <div class="lg:col-span-5 space-y-6 lg:pt-2">
+            <div class="flex items-baseline justify-between gap-4 border-b border-parchment/15 pb-4">
+              <div>
+                <span class="text-[11px] uppercase tracking-[0.22em] text-parchmentMuted block">${suite.capacity[currentLang]}</span>
+                <h3 class="font-editorial text-3xl sm:text-4xl font-normal text-parchment mt-1">${suite.name[currentLang]}</h3>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="block text-[11px] text-parchmentMuted line-through">${dict.otaComparePrefix} ${formatPrice(suite.baseEur)}</span>
+                <span class="font-editorial text-2xl sm:text-3xl text-terracotta font-medium">${formatPrice(directNightlyEur)}</span>
+                <span class="block text-[10px] uppercase tracking-[0.18em] text-eucalyptus font-medium">${dict.perNight}</span>
+              </div>
+            </div>
+
+            <p class="text-sm sm:text-base text-parchmentMuted font-light leading-relaxed">
+              ${suite.summary[currentLang]}
+            </p>
+
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-y-2.5 gap-x-4 text-xs text-parchment/90">
+              ${suite.amenities[currentLang].map((amenity) => `
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-eucalyptus shrink-0"></span>
+                  <span>${amenity}</span>
+                </li>
+              `).join('')}
+            </ul>
+
+            <div class="pt-3 flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                onclick="openConciergeDrawer(${index})"
+                class="bg-eucalyptus hover:bg-terracotta text-duskBase hover:text-parchment text-xs uppercase tracking-[0.2em] font-semibold px-7 py-3.5 rounded-full transition-colors duration-300 cursor-pointer"
+              >
+                ${dict.reserveSuiteBtn}
+              </button>
+              <span class="text-[11px] uppercase tracking-[0.16em] text-brass font-semibold">
+                ${dict.directRateTag}
+              </span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // RENDER 20-PHOTO LOOKBOOK GALLERY
+    function renderLookbook() {
+      const grid = document.getElementById('lookbookGrid');
+      if (!grid) return;
+
+      grid.innerHTML = REAL_RIAD_PHOTOS.map((photo, idx) => {
+        const caption = photo[currentLang] || photo.en;
+        return `
+          <button
+            type="button"
+            onclick="openLightbox(${idx}, false)"
+            aria-label="${caption}"
+            class="group relative overflow-hidden rounded-sm bg-duskSand border border-parchment/10 aspect-[4/3] text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-terracotta"
+          >
+            <!-- TODO: Reemplazar con foto oficial del Riad -->
+            <img
+              src="${photo.url}"
+              referrerpolicy="no-referrer"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x600/211D19/EFE8DC?text=Riad+Tassoukt';"
+              alt="${caption}"
+              class="w-full h-full object-cover dusk-photo group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-duskBase/0 group-hover:bg-duskBase/45 transition-colors duration-300 flex items-end justify-between p-3">
+              <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-[11px] text-parchment font-light line-clamp-1 pr-2">
+                ${caption}
+              </span>
+              <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-[10px] uppercase tracking-[0.16em] text-brass font-semibold shrink-0">
+                ${String(idx + 1).padStart(2, '0')}
+              </span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // RENDER THUMBNAIL FILMSTRIP INSIDE SLIDESHOW LIGHTBOX
+    function renderLightboxFilmstrip() {
+      const strip = document.getElementById('lightboxFilmstrip');
+      if (!strip) return;
+
+      strip.innerHTML = REAL_RIAD_PHOTOS.map((photo, idx) => {
+        const active = idx === lightboxIndex;
+        const caption = photo[currentLang] || photo.en;
+        return `
+          <button
+            type="button"
+            data-slide-thumb="${idx}"
+            onclick="goToSlide(${idx}, true)"
+            aria-label="${caption}"
+            aria-selected="${active}"
+            class="lightbox-thumb shrink-0 w-16 h-11 sm:w-20 sm:h-14 rounded-sm overflow-hidden border-2 transition-all cursor-pointer ${active ? 'border-terracotta opacity-100 scale-105' : 'border-transparent opacity-50 hover:opacity-85'}"
+          >
+            <!-- TODO: Reemplazar con foto oficial del Riad -->
+            <img
+              src="${photo.url}"
+              referrerpolicy="no-referrer"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='https://placehold.co/200x140/211D19/EFE8DC?text=${idx + 1}';"
+              alt=""
+              class="w-full h-full object-cover dusk-photo"
+            />
+          </button>
+        `;
+      }).join('');
+    }
+
+    // LIGHTBOX & SLIDESHOW CONTROLS
+    function openLightbox(idx, startAutoplay = false) {
+      lightboxIndex = idx;
+      renderLightboxFilmstrip();
+      updateLightboxView();
+
+      const modal = document.getElementById('lightboxModal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      if (startAutoplay) {
+        startSlideshowAutoplay();
+      } else {
+        stopSlideshowAutoplay();
+      }
+    }
+
+    function closeLightbox() {
+      stopSlideshowAutoplay();
+      const modal = document.getElementById('lightboxModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function handleLightboxBackdropClick(event) {
+      if (event.target && event.target.id === 'lightboxModal') {
+        closeLightbox();
+      }
+    }
+
+    function goToSlide(idx, resetTimer = false) {
+      const total = REAL_RIAD_PHOTOS.length;
+      lightboxIndex = ((idx % total) + total) % total;
+      updateLightboxView();
+      if (resetTimer && isSlideshowPlaying) {
+        startSlideshowAutoplay();
+      }
+    }
+
+    function stepLightbox(delta, resetTimer = false) {
+      goToSlide(lightboxIndex + delta, resetTimer);
+    }
+
+    function updateLightboxView() {
+      const photo = REAL_RIAD_PHOTOS[lightboxIndex];
+      const caption = photo[currentLang] || photo.en;
+      const img = document.getElementById('lightboxImage');
+      const cap = document.getElementById('lightboxCaption');
+      const cnt = document.getElementById('lightboxCounter');
+
+      if (img) {
+        img.style.opacity = '0.35';
+        img.src = photo.url;
+        img.alt = caption;
+        requestAnimationFrame(() => {
+          img.style.opacity = '1';
+        });
+      }
+      if (cap) cap.textContent = caption;
+      if (cnt) cnt.textContent = `${lightboxIndex + 1} / ${REAL_RIAD_PHOTOS.length}`;
+
+      // Highlight & scroll active thumbnail into center view
+      document.querySelectorAll('.lightbox-thumb').forEach((thumb, idx) => {
+        const active = idx === lightboxIndex;
+        thumb.setAttribute('aria-selected', String(active));
+        thumb.classList.toggle('border-terracotta', active);
+        thumb.classList.toggle('opacity-100', active);
+        thumb.classList.toggle('scale-105', active);
+        thumb.classList.toggle('border-transparent', !active);
+        thumb.classList.toggle('opacity-50', !active);
+        if (active) {
+          thumb.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+      });
+    }
+
+    function toggleSlideshowAutoplay() {
+      if (isSlideshowPlaying) {
+        stopSlideshowAutoplay();
+      } else {
+        startSlideshowAutoplay();
+      }
+    }
+
+    function startSlideshowAutoplay() {
+      stopSlideshowAutoplay();
+      isSlideshowPlaying = true;
+      updateSlideshowButtonUI();
+
+      slideStartTimestamp = performance.now();
+      const progressBar = document.getElementById('slideshowProgressBar');
+
+      function animateProgress(now) {
+        if (!isSlideshowPlaying) return;
+        const elapsed = now - slideStartTimestamp;
+        const pct = Math.min((elapsed / SLIDE_DURATION_MS) * 100, 100);
+        if (progressBar) progressBar.style.width = `${pct}%`;
+        if (elapsed < SLIDE_DURATION_MS) {
+          progressRaf = requestAnimationFrame(animateProgress);
+        }
+      }
+
+      progressRaf = requestAnimationFrame(animateProgress);
+      slideshowTimer = setInterval(() => {
+        slideStartTimestamp = performance.now();
+        if (progressBar) progressBar.style.width = '0%';
+        stepLightbox(1, false);
+        progressRaf = requestAnimationFrame(animateProgress);
+      }, SLIDE_DURATION_MS);
+    }
+
+    function stopSlideshowAutoplay() {
+      isSlideshowPlaying = false;
+      if (slideshowTimer) {
+        clearInterval(slideshowTimer);
+        slideshowTimer = null;
+      }
+      if (progressRaf) {
+        cancelAnimationFrame(progressRaf);
+        progressRaf = null;
+      }
+      const progressBar = document.getElementById('slideshowProgressBar');
+      if (progressBar) progressBar.style.width = '0%';
+      updateSlideshowButtonUI();
+    }
+
+    function updateSlideshowButtonUI() {
+      const dict = I18N[currentLang] || I18N.en;
+      const btn = document.getElementById('slideshowPlayBtn');
+      const icon = document.getElementById('slideshowPlayIcon');
+      const text = document.getElementById('slideshowPlayText');
+      if (btn) btn.setAttribute('aria-pressed', String(isSlideshowPlaying));
+      if (icon) icon.textContent = isSlideshowPlaying ? '❚❚' : '▶';
+      if (text) text.textContent = isSlideshowPlaying ? dict.slideshowPause : dict.slideshowPlay;
+    }
+
+    // MOBILE TOUCH SWIPE SUPPORT ON SLIDESHOW STAGE
+    function initLightboxSwipe() {
+      const stage = document.getElementById('lightboxTouchStage');
+      if (!stage) return;
+
+      stage.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      stage.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        const deltaX = touchEndX - touchStartX;
+        if (Math.abs(deltaX) > 42) {
+          if (deltaX < 0) {
+            stepLightbox(1, true);
+          } else {
+            stepLightbox(-1, true);
+          }
+        }
+      }, { passive: true });
+    }
+
+    // SLIDE-OVER CONCIERGE DRAWER
+    function openConciergeDrawer(roomIdx = null) {
+      if (typeof roomIdx === 'number' && RIAD_SUITES[roomIdx]) {
+        document.getElementById('drawerRoomSelect').value = String(roomIdx);
+      } else {
+        document.getElementById('drawerRoomSelect').value = String(activeSuiteIndex);
+      }
+
+      document.getElementById('reservationConfirmationBox').classList.add('hidden');
+      updateBookingSummary();
+
+      const drawer = document.getElementById('conciergeDrawer');
+      const panel = document.getElementById('drawerPanel');
+      drawer.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      requestAnimationFrame(() => {
+        panel.classList.remove('translate-x-full');
+      });
+    }
+
+    function closeConciergeDrawer() {
+      const drawer = document.getElementById('conciergeDrawer');
+      const panel = document.getElementById('drawerPanel');
+      panel.classList.add('translate-x-full');
+      setTimeout(() => {
+        drawer.classList.add('hidden');
+        document.body.style.overflow = '';
+      }, 280);
+    }
+
+    function initDefaultDates() {
+      const checkInInput = document.getElementById('drawerCheckin');
+      const checkOutInput = document.getElementById('drawerCheckout');
+      if (!checkInInput || !checkOutInput) return;
+
+      const today = new Date();
+      const arrival = new Date(today);
+      arrival.setDate(today.getDate() + 14);
+
+      const departure = new Date(arrival);
+      departure.setDate(arrival.getDate() + 2);
+
+      const toIso = (d) => d.toISOString().split('T')[0];
+      checkInInput.min = toIso(today);
+      checkInInput.value = toIso(arrival);
+      checkOutInput.min = toIso(arrival);
+      checkOutInput.value = toIso(departure);
+    }
+
+    function syncCheckoutMin() {
+      const checkInInput = document.getElementById('drawerCheckin');
+      const checkOutInput = document.getElementById('drawerCheckout');
+      if (!checkInInput || !checkOutInput || !checkInInput.value) return;
+
+      const dIn = new Date(checkInInput.value + 'T12:00:00');
+      const dMinOut = new Date(dIn);
+      dMinOut.setDate(dIn.getDate() + 1);
+      const minOutIso = dMinOut.toISOString().split('T')[0];
+      checkOutInput.min = minOutIso;
+
+      if (!checkOutInput.value || checkOutInput.value <= checkInInput.value) {
+        checkOutInput.value = minOutIso;
+      }
+    }
+
+    function calculateNights() {
+      const inVal = document.getElementById('drawerCheckin').value;
+      const outVal = document.getElementById('drawerCheckout').value;
+      if (!inVal || !outVal) return 2;
+
+      const d1 = new Date(inVal + 'T12:00:00');
+      const d2 = new Date(outVal + 'T12:00:00');
+      const diffDays = Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
+      return diffDays > 0 ? diffDays : 1;
+    }
+
+    function updateBookingSummary() {
+      const dict = I18N[currentLang] || I18N.en;
+      const roomIdx = Number(document.getElementById('drawerRoomSelect').value || 0);
+      const suite = RIAD_SUITES[roomIdx] || RIAD_SUITES[0];
+      const suiteName = suite.name[currentLang];
+      const nights = calculateNights();
+      const nightWord = nights === 1 ? dict.nightSingular : dict.nightPlural;
+      const useCode = Boolean(document.getElementById('directo10Toggle')?.checked);
+
+      const badge = document.getElementById('directo10Badge');
+      if (badge) {
+        badge.textContent = useCode ? dict.promoActive : dict.promoOff;
+        badge.className = useCode
+          ? 'text-[11px] uppercase tracking-[0.14em] font-semibold text-eucalyptus'
+          : 'text-[11px] uppercase tracking-[0.14em] font-semibold text-parchmentMuted';
+      }
+
+      const baseTotalEur = suite.baseEur * nights;
+      const discountEur = useCode ? Math.round(baseTotalEur * 0.1) : 0;
+      const finalEur = baseTotalEur - discountEur;
+
+      document.getElementById('summaryRateLine').textContent = `${suiteName} (${formatPrice(suite.baseEur)} × ${nights} ${nightWord})`;
+      const baseTotalEl = document.getElementById('summaryBaseTotal');
+      baseTotalEl.textContent = formatPrice(baseTotalEur);
+      baseTotalEl.classList.toggle('line-through', useCode);
+
+      const discountRow = document.getElementById('summaryDiscountRow');
+      if (discountRow) {
+        discountRow.classList.toggle('hidden', !useCode);
+        document.getElementById('summarySavings').textContent = `-${formatPrice(discountEur)}`;
+      }
+
+      document.getElementById('summaryDirectTotal').textContent = `${formatPrice(finalEur)} (${currentCurrency})`;
+
+      const inDate = document.getElementById('drawerCheckin').value || dict.notSpecified;
+      const outDate = document.getElementById('drawerCheckout').value || dict.notSpecified;
+      const guests = document.getElementById('drawerGuests').value;
+      const guestName = (document.getElementById('drawerName').value || '').trim() || dict.defaultGuest;
+      const note = (document.getElementById('drawerNote').value || '').trim();
+
+      let waText = currentLang === 'es'
+        ? `Hola Riad Tassoukt Medina, soy ${guestName}. Me gustaría consultar disponibilidad directa:\n` +
+          `• Estancia: ${suiteName}\n` +
+          `• Fechas: ${inDate} al ${outDate} (${nights} ${nightWord})\n` +
+          `• Huéspedes: ${guests}\n` +
+          `• Código: ${useCode ? 'DIRECTO10 (-10%)' : 'Estándar directo'}\n` +
+          `• Total estimado (desayuno incluido): ${formatPrice(finalEur)} (${currentCurrency})`
+        : `Hello Riad Tassoukt Medina, I am ${guestName}. I would like to inquire about direct availability:\n` +
+          `• Suite: ${suiteName}\n` +
+          `• Dates: ${inDate} to ${outDate} (${nights} ${nightWord})\n` +
+          `• Guests: ${guests}\n` +
+          `• Code: ${useCode ? 'DIRECTO10 (-10%)' : 'Standard direct'}\n` +
+          `• Estimated total (breakfast included): ${formatPrice(finalEur)} (${currentCurrency})`;
+
+      if (note) {
+        waText += currentLang === 'es' ? `\n• Nota: ${note}` : `\n• Note: ${note}`;
+      }
+
+      const waLink = document.getElementById('drawerWhatsAppLink');
+      if (waLink) {
+        waLink.href = `https://wa.me/212600000000?text=${encodeURIComponent(waText)}`;
+      }
+
+      return { suiteName, nights, nightWord, inDate, outDate, guests, guestName, useCode, finalEur };
+    }
+
+    function confirmSimulatedReservation() {
+      const info = updateBookingSummary();
+      const box = document.getElementById('reservationConfirmationBox');
+      const text = document.getElementById('confirmationDetailText');
+      if (!box || !text) return;
+
+      text.textContent = currentLang === 'es'
+        ? `${info.guestName}, tu borrador para ${info.suiteName} (${info.inDate} → ${info.outDate}, ${info.nights} ${info.nightWord}, ${info.guests}) por ${formatPrice(info.finalEur)} (${currentCurrency}) con desayuno incluido está listo. Puedes enviarlo por WhatsApp para coordinar tu llegada (check-in 16:00–18:30).`
+        : `${info.guestName}, your draft for ${info.suiteName} (${info.inDate} → ${info.outDate}, ${info.nights} ${info.nightWord}, ${info.guests}) at ${formatPrice(info.finalEur)} (${currentCurrency}) with breakfast included is ready. Send it via WhatsApp to coordinate your arrival (check-in 16:00–18:30).`;
+      box.classList.remove('hidden');
+    }
+
+    // STICKY SCROLL HEADER + PROGRESS BAR
+    function handleScroll() {
+      const header = document.getElementById('siteHeader');
+      const scrolled = window.scrollY > 56;
+      header.classList.toggle('bg-duskBase/92', scrolled);
+      header.classList.toggle('backdrop-blur-md', scrolled);
+      header.classList.toggle('border-b', scrolled);
+      header.classList.toggle('border-parchment/10', scrolled);
+
+      const bar = document.getElementById('scrollProgressBar');
+      if (bar) {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = scrollable > 0 ? Math.min(Math.max(window.scrollY / scrollable, 0), 1) : 0;
+        bar.style.transform = `scaleX(${progress})`;
+      }
+    }
+
+    // INTERSECTION OBSERVER FOR SMOOTH REVEAL
+    function initRevealObserver() {
+      const items = document.querySelectorAll('.reveal-on-scroll');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      items.forEach((el) => observer.observe(el));
+    }
+
+    // KEYBOARD SHORTCUTS FOR LIGHTBOX SLIDESHOW & DRAWER
+    document.addEventListener('keydown', (e) => {
+      const lightbox = document.getElementById('lightboxModal');
+      const isLightboxOpen = lightbox && !lightbox.classList.contains('hidden');
+
+      if (e.key === 'Escape') {
+        if (isLightboxOpen) closeLightbox();
+        const drawer = document.getElementById('conciergeDrawer');
+        if (drawer && !drawer.classList.contains('hidden')) closeConciergeDrawer();
+      } else if (isLightboxOpen && e.key === 'ArrowRight') {
+        stepLightbox(1, true);
+      } else if (isLightboxOpen && e.key === 'ArrowLeft') {
+        stepLightbox(-1, true);
+      }
+    });
+
+    // CLEAN INITIALIZATION (PERMANENT DUSK LIGHT, ENGLISH 'en' & 'EUR')
+    document.addEventListener('DOMContentLoaded', () => {
+      const yearEl = document.getElementById('yearNow');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      initDefaultDates();
+      applyStaticTranslations();
+      filterReviews('all');
+      renderRoomTabs();
+      selectRoom(0, false);
+      renderLookbook();
+      initLightboxSwipe();
+      updateBookingSummary();
+      handleScroll();
+      initRevealObserver();
+      window.addEventListener('scroll', handleScroll, { passive: true });
+    });
+  </script>
+</body>
+</html>
